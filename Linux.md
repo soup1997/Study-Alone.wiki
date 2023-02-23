@@ -56,3 +56,4 @@ $ export JAVA_HOME=/usr/java/jdk1.6.0_45
 ```bash
 $ sudo sh -c "echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.0/lib64' >>/etc/profile"
 ```
+또는 /etc/bash.bashrc 파일을 열어서 맨 마지막 줄에 적용하고자 하는 환경 변수를 export 명령어로 설정한다. 

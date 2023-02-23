@@ -1,6 +1,6 @@
 # WIFI 자동 연결
 ```bash
-sudo cat /etc/wpa_supplicant/wpa_supplicant.conf
+$ sudo cat /etc/wpa_supplicant/wpa_supplicant.conf
 
 wpa_passphrase 와이파이이름 '비밀번호'
 
@@ -17,26 +17,28 @@ network={
 }
  -> 위의 내용을 복사해서 wpa_supplicant.conf에 붙여넣기
 
-sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
-sudo reboot
+$ sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
+$ sudo reboot
 ```
 
 # IP 고정 할당
 
 ```bash
-sudo nano /etc/dhcpcd.conf
+$ sudo nano /etc/dhcpcd.conf
 
 interface wlan0
 static ip_address=172.16.1.~
 static routers=172.16.255.255
 static netmask=255.255.0.0
 
-sudo wpa_cli -i wlan0 reconfigure
+$ sudo wpa_cli -i wlan0 reconfigure
 ```
 # 장치 이름, 권한 고정
 🔹 [장치 이름 고정 및 권한 고정](https://velog.io/@717lumos/Linux-USB-%EC%9E%A5%EC%B9%98-%EC%9D%B4%EB%A6%84-%EA%B3%A0%EC%A0%95%ED%95%98%EA%B8%B0-udev-%EC%84%A4%EC%A0%95-Symbolic-Link%EC%8B%AC%EB%B3%BC%EB%A6%AD-%EB%A7%81%ED%81%AC-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 
 # Difference between 'purge' and 'remove'(Linux)   
-`$ sudo apt remove package_name`   
-`$ sudo apt purge package_name`    
+```bash
+$ sudo apt remove package_name   
+$ sudo apt purge package_name   
+``` 
 >Both apt-remove and apt-purge do the same thing and that is to uninstall a package. The apt-purge removes the package and purges any configuration files associated with it. That’s the only difference between the two.   

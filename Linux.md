@@ -42,3 +42,17 @@ $ sudo apt remove package_name
 $ sudo apt purge package_name   
 ``` 
 >Both apt-remove and apt-purge do the same thing and that is to uninstall a package. The apt-purge removes the package and purges any configuration files associated with it. That’s the only difference between the two.   
+
+# 환경변수 설정
+🔹 환경변수 일시 적용
+```bash
+$ export 환경변수명 = 값
+```
+🔹 예를들어 JAVA_HOME 환경 변수에 jdk의 경로를 넣어주고 싶다면 아래와 같이 사용 
+```bash
+$ export JAVA_HOME=/usr/java/jdk1.6.0_45
+```
+🔹 환경변수 영구 적용
+```bash
+$ sudo sh -c "echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.0/lib64' >>/etc/profile"
+```

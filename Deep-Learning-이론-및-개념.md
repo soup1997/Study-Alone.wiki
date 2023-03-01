@@ -33,8 +33,15 @@ But hyper parameter is modeled by setting the value by the user without training
 * iteration는 epoch를 나누어서 실행하는 횟수라고 생각하면 됨.
 ``` 
 
-# What is Norm?
-🔹 [What is Norm?](https://bskyvision.com/entry/%EC%84%A0%ED%98%95%EB%8C%80%EC%88%98%ED%95%99-%EB%86%88norm%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80)
+# Norm
+🔹 [놈(norm)이란 무엇인가?](https://bskyvision.com/entry/%EC%84%A0%ED%98%95%EB%8C%80%EC%88%98%ED%95%99-%EB%86%88norm%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80)   
+🔹 [딥러닝을 위한 Norm](http://taewan.kim/post/norm/)   
+* $cost(W,b)=\frac{1}{m}\Sigma_i^m L(\hat{y}^i,y^i)+\lambda\frac{1}{2}||w||^2$
+```
+더 이상 학습 데이터를 추가할 수 없거나 학습 데이터를 늘려도 과적합 문제가 해결되지 않을 때에는 Regularization을 사용해야 합니다. 
+Regularization에서는 Loss 함수를 다음과 같이 변형하여 사용합니다. 
+기존 Cost 함수에 L2 Regularization을 위한 L2 Norm을 추가한 변형된 형태의 Cost 함수입니다.
+```
 
 # Why do we need to normalize dataset?
 🔹 [Why do we need to normalize dataset?](https://dongwooklee96.github.io/post/2021/11/06/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%95%EA%B7%9C%ED%99%94%EB%9E%80-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D.html)

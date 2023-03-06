@@ -1,3 +1,6 @@
+# Train/Validate/Test Split
+![image](https://user-images.githubusercontent.com/86957779/223013589-a490e458-e978-486f-80b0-9d0918c2da5c.png)
+
 # 신경망 학습의 전체 그림
 ![image](https://user-images.githubusercontent.com/86957779/220526091-21bf7211-0a8b-42ca-8a40-26ca55f790c3.png)
 ```

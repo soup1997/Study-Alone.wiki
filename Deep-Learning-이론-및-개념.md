@@ -58,3 +58,22 @@ The reason behind this bad performance is that if the dataset is having outliers
 it leads to the much larger error. Hence, L2 Loss Function is not useful here. 
 Prefer L1 Loss Function as it is not affected by the outliers or remove the outliers and then use L2 Loss Function.
 ```
+
+# 회귀의 평가 지표
+🔹 MAE(Mean Absolute of Errors)
+ * $\frac{1}{n}\Sigma_{i=1}^n|\hat{Y}_i-Y_i|$   
+
+🔹 MSE(Mean Square of Errors)
+ * $\frac{1}{n}\Sigma_{i=1}^n(\hat{Y}_i-Y_i)^2$ 
+
+🔹 RMSE(Root Mean Square of Errors)   
+* MSE에 sqrt 적용
+* $\sqrt{\frac{1}{n}\Sigma_{i=1}^n(\hat{Y}_i-Y_i)^2}$ 
+
+🔹 RMSLE(Root Mean Square Log Error) 
+* RMSE에 Log 적용
+* $\frac{1}{N}\Sigma_{i=0}^N(\log(Y_i + 1)-\log(\hat{Y}_i + 1))^2$
+
+🔹 $R^2$ (R Square)
+* 분산기반 예측성능 평가, 1에 가까울 수록 예측 정확도가 높음
+* $R^2 = \frac{Var(\hat{Y})}{Var(Y)}$

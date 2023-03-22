@@ -57,3 +57,28 @@ $ export JAVA_HOME=/usr/java/jdk1.6.0_45
 $ sudo sh -c "echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.0/lib64' >>/etc/profile"
 ```
 또는 /etc/bash.bashrc 파일을 열어서 맨 마지막 줄에 적용하고자 하는 환경 변수를 export 명령어로 설정한다. 
+
+# GCC/G++ 사용법
+🔹 GCC, c언어 컴파일러    
+```bash
+# 설치 방법
+$ sudo apt get install gcc 
+```   
+```bash
+# 코드 컴파일
+$ gcc [파일명].c -o [출력할 파일명]
+```
+🔹 G++, c++ 컴파일러   
+```bash
+# 설치 방법
+$ sudo apt get install g++
+```
+```bash
+# 코드 컴파일
+$ g++ [파일명].cpp -o [출력할 파일명]
+```
+
+지정한 파일명의 실행파일이 생성되면 해당 파일을 실행
+```bash
+$ ./[출력된 파일명]
+```

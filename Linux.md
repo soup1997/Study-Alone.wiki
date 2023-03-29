@@ -101,3 +101,7 @@ $ terminator
 * 터미네이터 종료 : Ctrl + Shift + Q
 
 * 전체화면 : F11
+
+# WSL
+* [Windows 10 WSL2 설치 및 사용법](https://www.lainyzine.com/ko/article/how-to-install-wsl2-and-use-linux-on-windows-10/)
+* [Linux용 Windows 하위 시스템 Linux GUI 앱 실행](https://learn.microsoft.com/ko-kr/windows/wsl/tutorials/gui-apps)

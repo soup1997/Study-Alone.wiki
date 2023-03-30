@@ -109,5 +109,11 @@ $ terminator
 # 명령어 축약: Alias
 bashrc에서 다음과 같이 추가
 ```bash
-alias chrome='/usr/bin/google-chrome-stable'
+$ alias chrome='/usr/bin/google-chrome-stable'
+```
+
+# 디렉토리 삭제
+빈 디렉토리를 삭제하려면 -d(--dir) 옵션을 사용하고 비어 있지 않은 디렉토리를 삭제하며 모든 내용은 -r(--recursive 또는 -R) 옵션을 사용
+```bash
+$ rm -r directory_name
 ```

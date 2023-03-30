@@ -107,6 +107,7 @@ $ terminator
 * [Linux용 Windows 하위 시스템 Linux GUI 앱 실행](https://learn.microsoft.com/ko-kr/windows/wsl/tutorials/gui-apps)
 
 # 명령어 축약: Alias
+bashrc에서 다음과 같이 추가
 ```bash
-$ alias chrome /usr/bin/google-chrome-stable
+alias chrome='/usr/bin/google-chrome-stable'
 ```

@@ -41,3 +41,13 @@ $$M=
 R & t\\
 0^T & 1
 \end{bmatrix}$$
+
+# 3D Rotation Matrix
+3D rotation matrices can be obtainded from these three using matrix multiplication. a roation whose yaw, pitch, and roll angles are $\alpha, \beta$ and 
+$\gamma$ respectively. 
+
+<div align='center'>
+
+![image](https://user-images.githubusercontent.com/86957779/229416315-b7e5a595-3f3a-4bd5-af54-29906cd541cd.png)
+
+</div>

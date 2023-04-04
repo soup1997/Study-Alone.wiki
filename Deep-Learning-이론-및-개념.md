@@ -51,13 +51,13 @@ Regularization에서는 Loss 함수를 다음과 같이 변형하여 사용합�
 
 # What Are L1 and L2 Loss Functions?   
 ![image](https://user-images.githubusercontent.com/86957779/220552127-7af1a4da-1606-4972-918e-7bae210d4aed.png)
-```
-Generally, L2 Loss Function(Euclidean loss function, Squared Error) is preferred in most of the cases. 
+
+Generally, `L2 Loss Function(Euclidean loss function, Squared Error)` is preferred in most of the cases. 
 But when the outliers are present in the dataset, then the L2 Loss Function does not perform well. 
 The reason behind this bad performance is that if the dataset is having outliers, then because of the consideration of the squared differences, 
 it leads to the much larger error. Hence, L2 Loss Function is not useful here. 
-Prefer L1 Loss Function as it is not affected by the outliers or remove the outliers and then use L2 Loss Function.
-```
+Prefer `L1 Loss Function(Absolute value)` as it is not affected by the outliers or remove the outliers and then use L2 Loss Function.
+
 
 # 회귀의 평가 지표
 🔹 MAE(Mean Absolute of Errors)

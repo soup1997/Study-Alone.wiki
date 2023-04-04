@@ -120,6 +120,8 @@ $ rm -r directory_name
 
 # 권한 변경
 디렉토리 내부에 존재하는 하위 디렉토리와 파일의 권한을 모두 변경하려면 -R 옵션을 사용
+* read(4), write(2), execute(1)
+* 지정하는 권한은 순서대로 User, Group, Other 
 ```bash
 $ sudo chmod XXX -R directory_name
 ```

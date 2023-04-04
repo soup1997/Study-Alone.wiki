@@ -77,3 +77,19 @@ Prefer `L1 Loss Function(Absolute value)` as it is not affected by the outliers 
 🔹 $R^2$ (R Square)
 * 분산기반 예측성능 평가, 1에 가까울 수록 예측 정확도가 높음
 * $R^2 = \frac{Var(\hat{Y})}{Var(Y)}$
+
+# CNN(Convolution Neural Network)
+![image](https://user-images.githubusercontent.com/86957779/229801925-5867020a-e2f2-4e45-b84d-f51aff5c60fb.png)
+
+## Padding
+패딩(Padding)은 합성곱 연산을 수행하기 전, 입력데이터 주변을 특정값으로 채워 늘리는 것을 말한다. 패딩(Padding)은 주로 출력데이터의 공간적(Spatial)크기를 조절하기 위해 사용한다. 패딩을 할때, 채울 값은 hyperparameter로 어떤 값을 채울지 결정할 수 있다. 주로 zero-padding을 사용한다. 패딩을 사용하는 이유는 패딩을 사용하지 않을 경우, 데이터의 Spatial 크기는 Conv Layer를 지날 때 마다 작아지게 되므로, 가장자리의 정보들이 사라지는 문제가 발생하기 때문에 패딩을 사용한다.
+
+## Stride
+![ANY_0417151502](https://user-images.githubusercontent.com/86957779/229802664-0c862bc9-e0ec-4c12-84f3-80b549ab9793.gif)
+
+스트라이드는 입력데이터에 필터를 적용할 때 이동할 간격을 조절하는 것, 즉 필터가 이동할 간격을 말한다. 스트라이드 또한 출력 데이터의 크기를 조절하기 위해 사용한다. 스트라이드(Stride)는 보통 1과 같이 작은 값이 더 잘 작동하며, Stride가 1일 경우 입력 데이터의 spatial 크기는 pooling 계층에서만 조절하게 할 수 있다. 위는 1폭 짜리 zero-padding과 Stride값을 1로 적용한 뒤 합성곱 연산을 수행하는 예제이다.
+
+## Pooling
+![image](https://user-images.githubusercontent.com/86957779/229803179-77c6741e-925b-40b4-b321-b58916dae106.png)
+
+풀링계층은 합성곱 계층의 패딩과 스트라이드처럼 데이터의 공간적 크기를 축소하는데 사용한다. 주로 합성곱 계층(Conv Layer)에서 출력데이터의 크기를 입력데이터의 크기 그대로 유지하고, 풀링계층(Pool 에서만 크기를 조절한다. 풀링에는 Max-Pooling과 Average pooling이 있는데 Max-Pooling은 해당영역에서 최대값을 찾는 방법이고, Average-Pooling은 해당영역의 평균값을 계산하는 방법이다. 이미지 인식 분야에서는 주로 Max-Pooling을 사용한다. 또한 풀링계층에서는 풀링의 윈도우 크기와 스트라이드 값은 같은 값으로 설정한다. 위에서는 풀링의 윈도우 사이즈는 (2, 2)이며 스트라이드는 2로 설정하였다.

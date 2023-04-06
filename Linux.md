@@ -1,10 +1,12 @@
 # WIFI 자동 연결
 ```bash
-$ sudo cat /etc/wpa_supplicant/wpa_supplicant.conf
-
+sudo cat /etc/wpa_supplicant/wpa_supplicant.conf
+```
+```bash
 wpa_passphrase 와이파이이름 '비밀번호'
-
- -> 위 명령어 입력 시 아래 처럼 출력됨
+```
+```bash
+# 위 명령어 입력 시 아래 처럼 출력됨
 network={
    ssid="와이파이이름"
    #psk="비밀번호"
@@ -15,46 +17,49 @@ network={
    #psk="비밀번호"
    psk=53d92a34f43d2dcda92866d8d99f70b895dd6bc247831a5310deea525d47eab1
 }
- -> 위의 내용을 복사해서 wpa_supplicant.conf에 붙여넣기
-
-$ sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
-$ sudo reboot
+# 위의 내용을 복사해서 wpa_supplicant.conf에 붙여넣기
+```
+```bash
+sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
+```
+```bash
+sudo reboot
 ```
 
 # IP 고정 할당
 
 ```bash
-$ sudo nano /etc/dhcpcd.conf
+sudo nano /etc/dhcpcd.conf
 
 interface wlan0
 static ip_address=172.16.1.~
 static routers=172.16.255.255
 static netmask=255.255.0.0
 
-$ sudo wpa_cli -i wlan0 reconfigure
+sudo wpa_cli -i wlan0 reconfigure
 ```
 # 장치 이름, 권한 고정
 🔹 [장치 이름 고정 및 권한 고정](https://winterbloooom.github.io/computer%20science/linux/2022/01/10/symbolic_link.html)
 
 # Difference between 'purge' and 'remove'  
 ```bash
-$ sudo apt remove package_name   
-$ sudo apt purge package_name   
+sudo apt remove package_name   
+sudo apt purge package_name   
 ``` 
 >Both apt-remove and apt-purge do the same thing and that is to uninstall a package. The apt-purge removes the package and purges any configuration files associated with it. That’s the only difference between the two.   
 
 # 환경변수 설정
 🔹 환경변수 일시 적용
 ```bash
-$ export 환경변수명 = 값
+export 환경변수명 = 값
 ```
 🔹 예를들어 JAVA_HOME 환경 변수에 jdk의 경로를 넣어주고 싶다면 아래와 같이 사용 
 ```bash
-$ export JAVA_HOME=/usr/java/jdk1.6.0_45
+export JAVA_HOME=/usr/java/jdk1.6.0_45
 ```
 🔹 환경변수 영구 적용
 ```bash
-$ sudo sh -c "echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.0/lib64' >>/etc/profile"
+sudo sh -c "echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.0/lib64' >>/etc/profile"
 ```
 또는 /etc/bash.bashrc 파일을 열어서 맨 마지막 줄에 적용하고자 하는 환경 변수를 export 명령어로 설정한다. 
 
@@ -62,29 +67,29 @@ $ sudo sh -c "echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/us
 🔹 GCC, c언어 컴파일러    
 ```bash
 # 설치 방법
-$ sudo apt get install gcc 
+sudo apt get install gcc 
 ```   
 ```bash
 # 코드 컴파일
-$ gcc [파일명].c -o [출력할 파일명]
+gcc [파일명].c -o [출력할 파일명]
 ```
 🔹 G++, c++ 컴파일러   
 ```bash
 # 설치 방법
-$ sudo apt get install g++
+sudo apt get install g++
 ```
 ```bash
 # 코드 컴파일
-$ g++ [파일명].cpp -o [출력할 파일명]
+g++ [파일명].cpp -o [출력할 파일명]
 ```
 
 지정한 파일명의 실행파일이 생성되면 해당 파일을 실행
 ```bash
-$ ./[출력된 파일명]
+./[출력된 파일명]
 ```
 # Terminator
 ```
-$ terminator
+terminator
 ```
 * 수평 분할 : Ctrl + Shift + O
 
@@ -109,13 +114,13 @@ $ terminator
 # 명령어 축약: Alias
 bashrc에서 다음과 같이 추가
 ```bash
-$ alias chrome='/usr/bin/google-chrome-stable'
+alias chrome='/usr/bin/google-chrome-stable'
 ```
 
 # 디렉토리 삭제
 빈 디렉토리를 삭제하려면 -d(--dir) 옵션을 사용하고 비어 있지 않은 디렉토리를 삭제하며 모든 내용은 -r(--recursive 또는 -R) 옵션을 사용
 ```bash
-$ rm -r directory_name
+rm -r directory_name
 ```
 
 # 권한 변경
@@ -123,5 +128,16 @@ $ rm -r directory_name
 * read(4), write(2), execute(1)
 * 지정하는 권한은 순서대로 User, Group, Other 
 ```bash
-$ sudo chmod XXX -R directory_name
+sudo chmod XXX -R directory_name
 ```
+
+# Requirements.txt
+requirements.txt 생성
+```bash
+pip freeze requirements.txt
+```
+requirements.txt 설치
+```bash
+pip install -r requirements.txt 
+```
+

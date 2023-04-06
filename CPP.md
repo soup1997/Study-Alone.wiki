@@ -202,3 +202,17 @@ static 함수는 어떤 객체에 종속되는 것이 아니라 클래스에 종
 ```cpp
 Marine::show_total_marine();
 ```
+
+## This
+```cpp
+Marine& Marine::be_attacked(int damage_earn) {
+	hp -= damage_earn; // this->hp = damage_earn; 도 가능
+	if (hp <= 0) is_dead = true; // if (this->hp <= 0) this->is_dead = true;
+
+	return *this;
+}
+```
+`this->hp = damage_earn;`는 이 멤버 함수를 호출하는 객체 자신을 가리키는 것\
+`be_attacked()`함수는 `Marine&`을 리턴하게 되는데 위의 경우 `*this`를 리턴하게 된다. 이것은 그 객체 자신을 의미하게 된다.
+
+만일 `be_attacked()`의 함수의 리턴 타입이 `Marine&`이 아니라 `Marine`이라면 임시 객체 `Marine`을 생성해서, `*this`의 내용으로 복사가 되고 이 임시 객체에 대한 `be_attacked()`함수가 호출된다.

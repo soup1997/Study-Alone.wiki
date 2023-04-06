@@ -190,7 +190,7 @@ int main() {
 `public`: private의 특징과 정반대\
 참고로 키워드 명시를 하지 않는다면 기본적으로 `private`으로 지정된다.
 
-## static variable, method in class
+## Static Variable, Method in Class
 static 멤버 변수의 경우, 클래스의 모든 객체들이 '공유'하는 변수로써 다로 존재하는 멤버 변수들과는 달리 모든 객체들이 '하나의' static멤버 변수를 사용하게 된다. \
 모든 전역 및 static 변수들은 정의와 동시에 값이 자동으로 0으로 초기화 되기 때문에 따로 굳이 초기화 하지 않아도 된다. \
 또한 멤버 변수들은 클래스 내부에서 초기화하는 것은 불가능하기 때문에 아래와 같이 초기화한다.
@@ -216,3 +216,5 @@ Marine& Marine::be_attacked(int damage_earn) {
 `be_attacked()`함수는 `Marine&`을 리턴하게 되는데 위의 경우 `*this`를 리턴하게 된다. 이것은 그 객체 자신을 의미하게 된다.
 
 만일 `be_attacked()`의 함수의 리턴 타입이 `Marine&`이 아니라 `Marine`이라면 임시 객체 `Marine`을 생성해서, `*this`의 내용으로 복사가 되고 이 임시 객체에 대한 `be_attacked()`함수가 호출된다.
+
+# Operator Overloading

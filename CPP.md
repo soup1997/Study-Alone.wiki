@@ -218,3 +218,197 @@ Marine& Marine::be_attacked(int damage_earn) {
 만일 `be_attacked()`의 함수의 리턴 타입이 `Marine&`이 아니라 `Marine`이라면 임시 객체 `Marine`을 생성해서, `*this`의 내용으로 복사가 되고 이 임시 객체에 대한 `be_attacked()`함수가 호출된다.
 
 # Operator Overloading
+`:: (범위 지정)`, `. (멤버 지정)`, `.*(멤버 포인터로 멤버 지정)`을 제외한 모든 연산자를 오버로딩 가능
+```cpp
+class Mystring {
+private:
+ char* string_content;
+ int string_length;
+
+public:
+ bool operator==(Mystring &str);
+}
+
+bool Mystring::operator==(Mystring &str) {
+ return !compare(str);
+}
+```
+
+## 첨자 연산자 (operator [])
+```cpp
+char& Mystring::operator[](const int index) {
+ return string_content[index];
+}
+```
+
+# C++ Casting
+컴파일러에서 자동으로 캐스팅 해주는 **암시적(implicit) 캐스팅**과, 직접 캐스팅을 지정해주는 **명시적(explicit) 캐스팅**이 존재\
+c++에서는 다음과 같은 4개의 캐스팅을 지원한다.
+* `static_cast`: 언어적 차원에서 지원하는 일반적인 타입 변환 
+* `const_cast`: 객체의 상수성(const)를 없애는 타입 변환, const int가 int로 변경됨
+* `dynamic_cast`: 파생 클래스 사이에서의 다운 캐스팅
+* `reinterpret_cast`: 위험을 감수하고 하는 캐스팅으로 서로 관련이 없는 포인터들 사이의 캐스팅
+
+아래의 코드는 완전히 동일한 의미를 가진다.
+```cpp
+static_cast<int>(float_variable);
+```
+
+```c
+(int)(float_variable);
+```
+
+# Class Inheritance
+```cpp
+class Derived: public Base {
+private:
+ std::string s;
+
+public:
+ Derived(): Base(), s("파생") {
+  std::cout << "파생 클래스" << std::endl;
+ }
+}
+```
+위의 코드와 같이 상속을 할 수 있다. 주의할 점은 Derived의 생성자는 위 처럼 초기화자 리스트에서 기반의 생성자를 호출해서 기반의 생성을 먼저 처리 한 다음에, Derived의 생성자가 실행되어야 한다.
+
+```cpp
+#include <iostream>
+#include <string>
+#pragma warning(disable:4996)
+
+
+// virtual, overide
+
+class Employee {
+	// Manager 클래스에서 상속받아 접근해야 하므로 private 키워드로 지정하면 접근이 불가능
+protected:
+	std::string name;
+	int age;
+
+	std::string position;
+	int rank;
+
+public:
+	Employee(std::string name, int age, std::string position, int rank) : name(name), age(age), position(position), rank(rank) {}
+
+	Employee(const Employee& employee) {
+		name = employee.name;
+		age = employee.age;
+		position = employee.position;
+		rank = employee.rank;
+	}
+
+	Employee() {}
+
+	// vitual: 가상 함수, 해당 클래스를 상속받는 하위 클래스에서 virtual 키워드의 함수를 재정의(오버라이딩)한다는 뜻
+	virtual void print_info() {
+		std::cout << name << " (" << position << " , " << age << ") ==>" << calculate_pay() << "만원" << std::endl;
+	}
+
+	virtual int calculate_pay() {
+		return 200 + rank * 50;
+	}
+};
+
+class Manager : public Employee {
+private:
+	int year_of_service;
+
+public:
+	Manager(std::string name, int age, std::string position, int rank, int year_of_service) : Employee(name, age, position, rank), year_of_service(year_of_service) {}
+
+	// override: virtual과 똑같은 기능, 다만 키워드를 붙이는 위치가 다름(함수 이름 뒤에), 이 가상함수가 상속받아서 오버라이딩한 함수라는 것을 의미함
+	int calculate_pay() override{
+		return 200 + rank * 50 + 5 * year_of_service;
+	}
+
+	void print_info() override{
+		std::cout << name << " (" << position << " , " << age << " , "
+			<< year_of_service << "년차) ==> " << calculate_pay() << "만원" << std::endl;
+	}
+};
+
+class EmployeeList {
+private:
+	int alloc_employee;
+	int current_employee;
+
+	Employee** employee_list;
+
+public:
+	EmployeeList(int alloc_employee) : alloc_employee(alloc_employee) {
+		employee_list = new Employee* [alloc_employee];
+		current_employee = 0;
+	}
+
+	void add_employee(Employee* employee) {
+		employee_list[current_employee] = employee;
+		current_employee++;
+	}
+
+	int current_employee_num() {
+		return current_employee;
+	}
+
+	void print_employee_info() {
+		int total_pay = 0;
+
+		for (int i = 0; i < current_employee; i++) {
+			employee_list[i]->print_info();
+			total_pay += employee_list[i]->calculate_pay();
+		}
+
+		std::cout << "총 비용: " << total_pay << "만원" << std::endl;
+	}
+
+	~EmployeeList() {
+		for (int i = 0; i < current_employee; i++) {
+			delete employee_list[i];
+		}
+
+		delete[] employee_list;
+	}
+};
+
+int main() {
+	EmployeeList emp_list(10);
+
+	emp_list.add_employee(new Employee("노홍철", 34, "평사원", 1));
+	emp_list.add_employee(new Employee("하동훈", 34, "평사원", 1));
+	emp_list.add_employee(new Manager("유재석", 41, "부장", 7, 12));
+	emp_list.add_employee(new Manager("정준하", 43, "과장", 4, 15));
+	emp_list.add_employee(new Manager("박명수", 43, "차장", 5, 13));
+	emp_list.add_employee(new Employee("정형돈", 36, "대리", 2));
+	emp_list.add_employee(new Employee("길성준", 36, "인턴", -1));
+
+	emp_list.print_employee_info();
+
+	return 0;
+}
+```
+
+* `protected`: public과 private에 중간 위치에 있는 접근 지시자, 상속받는 클래스에서는 접근 가능하고 그 외의 기타 정보는 접근 불가능
+* `virtual`: **virtual** 키워드가 붙은 함수를 가상 함수(virtual function)이라고 칭함. 
+* `override`: 파생 클래스에서 기반 클래스의 가상 함수를 오버라이드 하는 경우, `override`키워드를 통해서 명시적으로 나타낼 수 있음
+
+## Multiple Inheritance
+```cpp
+class A {
+public:
+ int a;
+};
+
+class B {
+public:
+ int b;
+}';
+
+class C: public A, public B {
+public:
+ int c;
+};
+```
+`A -> B -> C`의 순서로 생성자가 호출된다.
+
+# STL(Standard Template Library)

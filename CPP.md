@@ -402,7 +402,7 @@ public:
 class B {
 public:
  int b;
-}';
+};
 
 class C: public A, public B {
 public:

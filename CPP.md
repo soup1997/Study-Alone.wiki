@@ -53,4 +53,34 @@ int main() {
 레퍼런스를 리턴하게 된다면 레퍼런스가 참조하는 타입의 크기와 상관없이 딱 한번의 주소값 복사로 전달이 끝나게 된다.
 
 # Dynamic Allocate
+```cpp
+int main() {
+ int arr_size;
 
+ std::cout << "array size : ";
+ std::cin >> arr_size;
+
+ int *list = new int[arr_size];
+
+ delete[] list;
+}
+```
+포인터 변수 `list`에 원하는 datatype의 size만큼 할당해주면 된다. 구조체를 동적할당 하는 예시를 살펴보자.
+
+```cpp
+typedef struct Animal {
+ char name[30];
+ int age;
+ int health;
+ int food;
+ int clean;
+} Animal;
+
+int main() {
+ int num;
+ Animal *list[10];
+ 
+ std::cin >> num;
+ list[num] = new Animal;
+}
+```

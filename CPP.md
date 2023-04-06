@@ -84,3 +84,121 @@ int main() {
  list[num] = new Animal;
 }
 ```
+
+# Class
+```cpp
+#include <iostream>
+
+class Marine {
+private:
+	static int total_marine_num; // 모든 인스턴스가 공유하는 하나의 static 변수
+	int hp;
+	int coord_x, coord_y;
+	bool is_dead;
+
+	const int default_damage;
+
+public:
+	Marine();
+	Marine(int x, int y);
+	Marine(int x, int y, int default_damage);
+
+	int attack();
+	void be_attacked(int damage_earn);
+	void move(int x, int y);
+
+	void show_status();
+	static void show_total_marine(); // 모든 인스턴스가 공유하는 하나의 static 함수
+
+	~Marine();
+};
+
+
+// Static variable, method, initialization
+int Marine::total_marine_num = 0;
+void Marine::show_total_marine() {
+	std::cout << "전체 마린 수: " << total_marine_num << std::endl;
+}
+
+// Initializer list
+// 인스턴스 생성과 초기화를 동시에 수행
+// reference 변수나, const 변수는 생성과 동시에 초기화가 수행되어야 함
+// 따라서 초기화 리스트는 해당 변수들에 대해 특화된 방식이라 할 수 있다. 
+
+Marine::Marine()
+	: hp(50), coord_x(0), coord_y(0), default_damage(5), is_dead(false) {
+	total_marine_num++;
+}
+
+Marine::Marine(int x, int y)
+	: coord_x(x), coord_y(y), hp(50), default_damage(5), is_dead(false) {
+	total_marine_num++;
+}
+
+Marine::Marine(int x, int y, int default_damage)
+	: coord_x(x), coord_y(y), hp(50), default_damage(default_damage), is_dead(false) {
+	total_marine_num++;
+}
+
+Marine::~Marine() {
+	total_marine_num--;
+}
+
+void Marine::move(int x, int y) {
+	coord_x = x;
+	coord_y = y;
+}
+
+int Marine::attack() {
+	return default_damage;
+}
+
+void Marine::be_attacked(int damage_earn) {
+	hp -= damage_earn;
+	if (hp < 0) is_dead = true;
+}
+
+void Marine::show_status() {
+	std::cout << " *** Marine ***" << std::endl;
+	std::cout << " Location : ( " << coord_x << " , " << coord_y << " ) ";
+	std::cout << " HP : " << hp << std::endl;
+	std::cout << " 현재 총 마린 수: " << total_marine_num << std::endl;
+}
+
+void create_marine() {
+	Marine marine3(10, 10, 4);
+	Marine::show_total_marine();
+}
+
+int main() {
+	Marine marine1(2, 3, 5);
+	Marine::show_total_marine(); // 어떠한 객체도 이 함수를 소유하고 있지 않기 때문에 (클래스)::(static 함수)로 접근
+
+	Marine marine2(3, 5, 10);
+	Marine::show_total_marine();
+
+	create_marine();
+
+	std::cout << std::endl << "마린 1이 마린 2를 공격 !" << std::endl;
+	marine2.be_attacked(marine1.attack());
+
+	marine1.show_status();
+	marine2.show_status();
+}
+```
+`private`: 객체 밖에서 인위적으로 접근 불가능, 객체 내부에서만 이용가능 변수, 메서드\
+`public`: private의 특징과 정반대\
+참고로 키워드 명시를 하지 않는다면 기본적으로 `private`으로 지정된다.
+
+## static variable, method in class
+static 멤버 변수의 경우, 클래스의 모든 객체들이 '공유'하는 변수로써 다로 존재하는 멤버 변수들과는 달리 모든 객체들이 '하나의' static멤버 변수를 사용하게 된다. \
+모든 전역 및 static 변수들은 정의와 동시에 값이 자동으로 0으로 초기화 되기 때문에 따로 굳이 초기화 하지 않아도 된다. \
+또한 멤버 변수들은 클래스 내부에서 초기화하는 것은 불가능하기 때문에 아래와 같이 초기화한다.
+```cpp
+int Marine::total_marin_num = 0;
+```
+
+static 함수는 어떤 객체에 종속되는 것이 아니라 클래스에 종속되는 것으로, 이를 호출하는 방법도 (객체).(멤버 함수)가 아니라 아래와 같이 호출한다.
+```cpp
+Marine::show_total_marine();
+```

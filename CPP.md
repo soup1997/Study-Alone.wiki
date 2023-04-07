@@ -245,7 +245,7 @@ char& Mystring::operator[](const int index) {
 
 # C++ Casting
 컴파일러에서 자동으로 캐스팅 해주는 **암시적(implicit) 캐스팅**과, 직접 캐스팅을 지정해주는 **명시적(explicit) 캐스팅**이 존재\
-c++에서는 다음과 같은 4개의 캐스팅을 지원한다.
+c++에서는 다음과 같은 4개의 캐스팅을 지원한다. 가장 많이 쓰게 되는것은 가장 위의 2개 나머진 거의 이용X
 * `static_cast`: 언어적 차원에서 지원하는 일반적인 타입 변환 
 * `const_cast`: 객체의 상수성(const)를 없애는 타입 변환, const int가 int로 변경됨
 * `dynamic_cast`: 파생 클래스 사이에서의 다운 캐스팅
@@ -391,8 +391,70 @@ int main() {
 ```
 
 * `protected`: public과 private에 중간 위치에 있는 접근 지시자, 상속받는 클래스에서는 접근 가능하고 그 외의 기타 정보는 접근 불가능
-* `virtual`: **virtual** 키워드가 붙은 함수를 가상 함수(virtual function)이라고 칭함. 
+* `virtual`: `virtual` 키워드가 붙은 함수를 가상 함수(virtual function)이라고 칭함. 즉, 해당 클래스를 상속받는 하위 클래스에서 해당 키워드의 함수를 재정의(오버라이딩)한다는 뜻
 * `override`: 파생 클래스에서 기반 클래스의 가상 함수를 오버라이드 하는 경우, `override`키워드를 통해서 명시적으로 나타낼 수 있음
+
+## virtual 소멸자
+```cpp
+#include <iostream>
+
+class Parent {
+public:
+	Parent() { std::cout << "Parent 생성자 호출" << std::endl; }
+	~Parent() { std::cout << "Parent 소멸자 호출" << std::endl; }
+};
+
+class Child : public Parent {
+public:
+	Child() { std::cout << "Child 생성자 호출" << std::endl; }
+	~Child() { std::cout << "Child 소멸자 호출" << std::endl; }
+};
+
+
+int main() {
+	std::cout << "--- 평범한 Child를 만들었을때 ---" << std::endl;
+	{Child C; }
+
+	std::cout << "--- Parent 포인터로 Child를 가리켰을 때 ---" << std::endl;
+	{Parent* p = new Child;
+	delete p; }
+
+	return 0;
+}
+```
+```
+--- 평범한 Child를 만들었을때 ---
+Parent 생성자 호출
+Child 생성자 호출
+Child 소멸자 호출
+Parent 소멸자 호출
+--- Parent 포인터로 Child를 가리켰을 때 ---
+Parent 생성자 호출
+Child 생성자 호출
+Parent 소멸자 호출
+```
+
+Parent 포인터가 Child 객체를 가리킬 때 delete p를 하더라도, p가 가리키는 것은 Parent 객체가 아닌 Child 객체이기 때문에, 위에서 보통의 Child 객체가 소멸되는 것과 같은 순서로 생성자와 소멸자들이 호출되어야 하지만 실제로는, Child 소멸자가 호출되지 않는다. 이는 곧 `메모리 누수(memory leakage)`문제로 발생한다. 따라서 Parent의 소멸자를 virtual로 만들면, p가 소멸자를 호출할 때, Child의 소멸자를 성공적으로 호출할 수 있게 된다.
+
+
+```cpp
+virtual ~Parent() { std::cout << "Parent 소멸자 호출" << std::endl; }
+```
+```
+--- 평범한 Child를 만들었을때 ---
+Parent 생성자 호출
+Child 생성자 호출
+Child 소멸자 호출
+Parent 소멸자 호출
+--- Parent 포인터로 Child를 가리켰을 때 ---
+Parent 생성자 호출
+Child 생성자 호출
+Child 소멸자 호출
+Parent 소멸자 호출
+```
+이는 Child의 소멸자를 호출하면서, Child 소멸자가 알아서 Parent의 소멸자도 호출해주기 때문이다. 결국 `virtual`키워드는 Child는 Parent에서 상속받았다는 것을 컴파일러에게 명시적으로 알려주는 것이다.
+> **이와 같은 이유로, 상속될 여지가 있는 Base 클래스들은 반드시 소멸자를 virtual로 만들어주어야 나중에 문제가 발생할 여지가 없게 된다.**
+
 
 ## Multiple Inheritance
 ```cpp
@@ -413,4 +475,16 @@ public:
 ```
 `A -> B -> C`의 순서로 생성자가 호출된다.
 
-# STL(Standard Template Library)
+# Standard I/O Library
+`operator >>`의 특징으로, 모든 공백문자 (띄어쓰기나 엔터, 탭 등)을 입력시에 무시해 버린다는 특징이 있다. 그렇기 때문에, 만일 cin을 통해서 문장을 입력 받는 다면, 첫 단어만 입력받고 나머지를 읽을 수 없다. 따라서 `std::getline(string)`을 활용한다.
+```cpp
+// 지정한 delimiter를 만나기 전까지 모든 문자를 읽어서 string 객체에 저장 (디폴트 구분자는 개행 문자)
+getline(istream& is, string str);
+getline(istream& is, string str, char dlim);
+```
+```cpp
+string s;
+cin.ignore(); //입력 버퍼 비우기
+getline(std::cin, s); // 특정 문자가 나올때까지 입력받음, dlim의 default는 "\n"
+
+```

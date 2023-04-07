@@ -23,7 +23,9 @@ using namespace std;
 위와 같이 어떠한 이름공간을 사용하겠다라고 선언하는 것은 권장되지 않음. `std::`를 직접 앞에 붙여 `std`의 namespace의 함수이다라고 명시해주는 것이 좋음
 
 # Reference
-C언어에서는 어떠한 변수를 가리키고 싶을 땐 반드시 포인터를 사용해야함. C++에서는 다른 변수나 상수를 가리키는 방법으로 참조자(reference)를 제공함.
+C언어에서는 어떠한 변수를 가리키고 싶을 땐 반드시 포인터를 사용해야함. C++에서는 다른 변수나 상수를 가리키는 방법으로 참조자(reference)를 제공함.\
+함수에서 **call by reference**로 인자를 설정하면 메모리 복사가 일어나지 않고 포인터처럼 직접 참조를 하기에 빠르다.
+> `void print_array(const std::array<int, 5>& arr)`와 같이 사용가능
 
 ```cpp
 int main() {
@@ -486,5 +488,168 @@ getline(istream& is, string str, char dlim);
 string s;
 cin.ignore(); //입력 버퍼 비우기
 getline(std::cin, s); // 특정 문자가 나올때까지 입력받음, dlim의 default는 "\n"
+```
 
+# Template
+사용자가 원하는 타입을 넣어주면 알아서 코드를 찍어내는 틀
+> `template <typename T> == template <class T>`은 동일한 의미를 가진다.
+
+```cpp
+#include <iostream>
+
+template <typename T, int num>
+T add_num(T t) {
+	return t + num;
+}
+
+int main() {
+	int x = 3;
+	std::cout << "x : " << add_num<int, 5>(x) << std::endl;
+
+	return 0;
+}
+```
+```
+x : 8
+```
+템플릿 인자로 전달할 수 있는 타입들은 
+* `정수 타입(bool, char, int, long)`, 
+* `포인터 타입`, 
+* `std::nullptr_t(널 포인터)`로 제한되어 있다.
+
+추가적으로 템플릿도 디폴트 인자를 아래와 같이 지정할 수 있다.
+> `template<typename T, int num = 5>`
+
+아래의 예제는 템플릿을 이용하여 Vector클래스를 구현하는 예제이다. 크게 `Functor`와 `Template`두가지 개념이 포함되어 있다.
+
+```cpp
+#include <iostream>
+
+template <typename T>
+class Vector {
+	
+private:
+	T* data;
+	int capacity;
+	int length;
+
+public:
+	typedef T value_type;
+
+	Vector(int n = 1) : data(new T[n]), capacity(n), length(0) {}
+
+	void push_back(int s) {
+		if (capacity <= length) {
+			T* temp = new T[capacity * 2];
+			for (int i = 0; i < length; i++) {
+				temp[i] = data[i];
+			}
+			delete[] data;
+			data = temp;
+			capacity *= 2;
+		}
+		data[length] = s;
+		length++;
+	}
+
+	T operator[](int i) {
+		return data[i];
+	}
+
+	void remove(int x) {
+		for (int i = x + 1; i < length; i++) {
+			data[i - 1] = data[i];
+		}
+		length--;
+	}
+
+	int size() {
+		return length;
+	}
+
+	void swap(int i, int j) {
+		T temp = data[i];
+		data[i] = data[j];
+		data[j] = temp;
+	}
+
+	~Vector() {
+		if (data) {
+			delete[] data;
+		}
+	}
+};
+
+template <typename Cont>
+void bubble_sort(Cont& cont) {
+	for (int i = 0; i < cont.size(); i++) {
+		for (int j = i + 1; j < cont.size(); j++) {
+			if (cont[i] > cont[j]) {
+				cont.swap(i, j);
+			}
+		}
+	}
+}
+
+template <typename Cont, typename Comp>
+void bubble_sort(Cont & cont, Comp & comp) {
+	for (int i = 0; i < cont.size(); i++) {
+		for (int j = i + 1; j < cont.size(); j++) {
+			if (!comp(cont[i], cont[j])) {
+				cont.swap(i, j);
+			}
+		}
+	}
+}
+
+struct Comp1 {
+	bool operator()(int a, int b) {
+		return a > b;
+	}
+};
+
+struct Comp2 {
+	bool operator()(int a, int b) {
+		return a < b;
+	}
+};
+
+int main() {
+	Vector<int> int_vec; // 클래스 템플릿 인스턴스화(class template instantiation)
+	int_vec.push_back(3);
+	int_vec.push_back(1);
+	int_vec.push_back(2);
+	int_vec.push_back(8);
+	int_vec.push_back(5);
+	int_vec.push_back(3);
+
+	std::cout << "정렬 이전 ---- " << std::endl;
+	for (int i = 0; i < int_vec.size(); i++) {
+		std::cout << int_vec[i] << " "; // operator 정의에 의해 사용가능
+	}
+
+	std::cout << std::endl <<  "기존 메서드 이용하여 오름차순 정렬 ---- " << std::endl;
+	bubble_sort(int_vec);
+	for (int i = 0; i < int_vec.size(); i++) {
+		std::cout << int_vec[i] << " "; // operator 정의에 의해 사용가능
+	}
+
+	Comp1 comp1; // 함수는 아니지만 함수인 척을하는 객체를 함수 객체라고 함(Functor)
+	bubble_sort(int_vec, comp1);
+
+	std::cout << std::endl << "내림차순 정렬 이후 ---- " << std::endl;
+	for (int i = 0; i < int_vec.size(); i++) {
+		std::cout << int_vec[i] << " "; // // operator 정의에 의해 사용가능
+	}
+	std::cout << std::endl;
+
+	Comp2 comp2; // 함수는 아니지만 함수인 척을하는 객체를 함수 객체라고 함(Functor)
+	bubble_sort(int_vec, comp2);
+
+	std::cout << std::endl << "오름차순 정렬 이후 ---- " << std::endl;
+	for (int i = 0; i < int_vec.size(); i++) {
+		std::cout << int_vec[i] << " ";
+	}
+	std::cout << std::endl;
+}
 ```

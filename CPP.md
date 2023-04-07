@@ -53,6 +53,7 @@ int main() {
 레퍼런스를 리턴하게 된다면 레퍼런스가 참조하는 타입의 크기와 상관없이 딱 한번의 주소값 복사로 전달이 끝나게 된다.
 
 # Dynamic Allocate
+> `T* pointer = new T[size]`
 ```cpp
 int main() {
  int arr_size;
@@ -218,7 +219,8 @@ Marine& Marine::be_attacked(int damage_earn) {
 만일 `be_attacked()`의 함수의 리턴 타입이 `Marine&`이 아니라 `Marine`이라면 임시 객체 `Marine`을 생성해서, `*this`의 내용으로 복사가 되고 이 임시 객체에 대한 `be_attacked()`함수가 호출된다.
 
 # Operator Overloading
-`:: (범위 지정)`, `. (멤버 지정)`, `.*(멤버 포인터로 멤버 지정)`을 제외한 모든 연산자를 오버로딩 가능
+`:: (범위 지정)`, `. (멤버 지정)`, `.*(멤버 포인터로 멤버 지정)`을 제외한 모든 연산자를 오버로딩 가능\
+> `(리턴 타입) operator(연산자) (연산자가 받는 인자)`
 ```cpp
 class Mystring {
 private:

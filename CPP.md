@@ -653,3 +653,10 @@ int main() {
 	std::cout << std::endl;
 }
 ```
+
+# Using, Typedef
+```cpp
+typedef Ratio_add<rat, rat2> rat3;
+using rat3 = Ratio_add<rat, rat2>;
+```
+위 두 문장 모두 동일한 의미를 가진다. using을 사용하였을 경우 typedef 보다 좀 더 직관적인 이해를 할 수 있다는 장점이 존재한다. **(C+11부터 사용가능)**

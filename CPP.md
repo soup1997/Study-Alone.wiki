@@ -660,3 +660,126 @@ typedef Ratio_add<rat, rat2> rat3;
 using rat3 = Ratio_add<rat, rat2>;
 ```
 위 두 문장 모두 동일한 의미를 가진다. using을 사용하였을 경우 typedef 보다 좀 더 직관적인 이해를 할 수 있다는 장점이 존재한다. **(C+11부터 사용가능)**
+
+# C++ Standard Template Library(STL)
+* 임의 타입의 객체를 보관할 수 있는 컨테이너 `container`
+* 컨테이너에 보관된 원소에 접근할 수 있는 반복자 `iterator`
+* 반복자들을 가지고 일련의 작업을 수행하는 알고리즘 `algorithm`
+
+## Container
+### Vector (std::vector)
+
+```cpp
+#include <iostream>
+#include <vector>
+
+int main() {
+	std::vector<int> vec;
+
+	vec.push_back(10);
+	vec.push_back(20);
+	vec.push_back(30);
+	vec.push_back(40);
+
+
+	for (std::vector<int>::size_type i = 0; i < vec.size(); i++) {
+		std::cout << "vec 의" << i + 1 << "번째 원소::" << vec[i] << std::endl;
+	}
+}
+```
+벡터의 크기를 리턴하는 `size()`의 경우, 그 리턴하는 값의 타입은 `size_type` 멤버 타입으로 정의되어 있다.
+
+### Deque (std::deque)
+```cpp
+#include <iostream>
+#include <deque>
+
+template <typename T>
+void print_deque(std::deque<T>& dq) {
+	std::cout << "[ ";
+	for (const auto& elem : dq) {
+		std::cout << elem << " ";
+	}
+	std::cout << "] " << std::endl;
+}
+
+int main() {
+	std::deque<int> dq;
+
+	dq.push_back(10);
+	dq.push_back(20);
+	dq.push_back(30);
+	dq.push_back(40);
+
+	std::cout << "초기 dq 상태" << std::endl;
+	print_deque(dq);
+
+	std::cout << "맨 앞의 원소 제거" << std::endl;
+	dq.pop_front();
+	print_deque(dq);
+}
+```
+추가적으로 양방향 큐이기 때문에 다음과 같은 함수들 사용가능
+* `dequeue.push_front(10)`
+* `dequeue.push_back(50)`
+* `dequeue.pop_front()`
+* `dequeue.pop_back()`
+
+## Iterator
+```cpp
+#include <iostream>
+#include <vector>
+
+template<typename T>
+void print_vector(std::vector<T>& vec) {
+	std::cout << "[ ";
+
+	for (typename std::vector<T>::iterator itr = vec.begin(); itr != vec.end(); ++itr) {
+		std::cout << *itr << " ";
+	}
+	
+	std::cout << "]" << std::endl;
+}
+
+template<typename T>
+void print_reverse_vector(std::vector<T>& vec) {
+	std::cout << "[ ";
+
+	for (typename std::vector<T>::reverse_iterator itr = vec.rbegin(); itr != vec.rend(); ++itr) {
+		std::cout << *itr << " ";
+	}
+
+	std::cout << "]" << std::endl;
+}
+
+template<typename T>
+void print_range_vector(std::vector<T>& vec) {
+	std::cout << "[ ";
+
+	for (const auto &i: vec) {
+		std::cout << i << " ";
+	}
+
+	std::cout << "]" << std::endl;
+}
+
+
+int main() {
+	std::vector<int> vec;
+
+	vec.push_back(10);
+	vec.push_back(20);
+	vec.push_back(30);
+	vec.push_back(40);
+	vec.push_back(20);
+
+	print_vector(vec);
+	print_reverse_vector(vec);
+	print_range_vector(vec);
+}
+```
+* `std::vector<T>::iterator itr = vec.begin()`은 첫번째 원소를 가리키는 반복자를 리턴
+* `std::vector<T>::iterator itr = vec.end()`는 마지막 원소 한 칸 뒤를 가리키는 반복자를 리턴
+* `std::vector<T>::reverse_iterator itr = vec.rbegin()`은 마지막 원소를 가리키는 반복자를 리턴
+* `std::vector<T>::reverse_iterator itr = vec.rend()`은 첫번째 원소를 가리키는 반복자를 리턴
+## Algorithm

@@ -492,7 +492,6 @@ getline(std::cin, s); // 특정 문자가 나올때까지 입력받음, dlim의 
 
 # Template
 사용자가 원하는 타입을 넣어주면 알아서 코드를 찍어내는 틀
-> `template <typename T> == template <class T>`은 동일한 의미를 가진다.
 
 ```cpp
 #include <iostream>
@@ -654,6 +653,36 @@ int main() {
 }
 ```
 
+# Typename 
+* `template <typename T> == template <class T>`은 동일한 의미를 가진다.
+* 중첩 의존 타입 이름을 식별하는 용도에서는 반드시 typename을 사용해야 한다.
+c++ 컴파일러에게 어떤 키워드는 typedef로 재정의 된 type이라는 것을 알려주기 위해 typename 키워드를 사용해야 한다.\
+아래의 코드에서 iterator가 vector<T>의 의존타입이기 때문에 iterator가 type이라는 것을 알려주기 위해 typename 키워드를 사용해야 한다.
+
+```cpp
+template <typename T>
+void print_vector(std::vector<T>& vec) {
+  // 전체 벡터를 출력하기
+  for (typename std::vector<T>::iterator itr = vec.begin(); itr != vec.end();
+       ++itr) {
+    std::cout << *itr << std::endl;
+  }
+}
+int main() {
+  std::vector<int> vec;
+  vec.push_back(10);
+  vec.push_back(20);
+  vec.push_back(30);
+  vec.push_back(40);
+
+  std::cout << "벡터 상태" << std::endl;
+  print_vector(vec);
+  std::cout << "----------------------------" << std::endl;
+
+	return 0;
+}
+```
+
 # Using, Typedef
 ```cpp
 typedef Ratio_add<rat, rat2> rat3;
@@ -725,6 +754,62 @@ int main() {
 * `dequeue.pop_front()`
 * `dequeue.pop_back()`
 
+### Set (std::set)
+
+```cpp
+#include <iostream>
+#include <set>
+
+template<typename T>
+void print_set(std::set<T>& s) {
+	std::cout << "[ ";
+
+	for (typename std::set<T>::iterator itr = s.begin(); itr != s.end(); itr++) {
+		std::cout << *itr << " ";
+	}
+	std::cout << " ] " << std::endl;
+}
+
+int main() {
+	std::set<int> s;
+	s.insert(10);
+	s.insert(50);
+	s.insert(20);
+	s.insert(40);
+	s.insert(30);
+
+	std::cout << "순서대로 정렬되서 나온다" << std::endl;
+	print_set(s);
+
+	std::cout << "20이 s의 원소인가요? :: ";
+	auto itr = s.find(20);
+	if (itr != s.end()) {
+		std::cout << "Yes" << std::endl;
+	}
+
+	else {
+		std::cout << "No" << std::endl;
+	}
+
+	std::cout << "25가 s의 원소인가요? :: ";
+	itr = s.find(25);
+	if (itr != s.end()) {
+		std::cout << "Yes" << std::endl;
+	}
+
+	else {
+		std::cout << "No" << std::endl;
+	}
+}
+```
+![image](https://user-images.githubusercontent.com/86957779/233282570-88131aca-1675-422e-9635-6d6661774eb1.png)
+
+내부적으로 완전 이진 트리 구조로 구성되어 있는 set, 각각의 원소들은 트리의 각 노드들에 저장되어 있고, 다음과 같은 규칙을 지키며 set안에는 중복된 원소들이 없다.
+* 왼쪽에 오는 모든 노드들은 나보다 작다. 
+* 오른쪽에 있는 모든 노드들은 나보다 크다.
+
+`s.find(20)`을 통해 원소의 존재 유무를 파악할 수 있다. 실행시간은 `O(log(N))`, 만약 원소가 존재하지 않는다면 `s.end()`를 리턴한다. 
+
 ## Iterator
 ```cpp
 #include <iostream>
@@ -782,4 +867,5 @@ int main() {
 * `std::vector<T>::iterator itr = vec.end()`는 마지막 원소 한 칸 뒤를 가리키는 반복자를 리턴
 * `std::vector<T>::reverse_iterator itr = vec.rbegin()`은 마지막 원소를 가리키는 반복자를 리턴
 * `std::vector<T>::reverse_iterator itr = vec.rend()`은 첫번째 원소를 가리키는 반복자를 리턴
+
 ## Algorithm

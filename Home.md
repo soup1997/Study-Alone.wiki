@@ -1,4 +1,4 @@
-# 자동차 규격 용어
+# 차량 규격 용어
 ![30607_1](https://user-images.githubusercontent.com/86957779/220947717-c1c377ca-12b6-4854-a438-284cc7f56645.jpg)
 
 * 전장(Overall Length): 자동차의 전체 길이   
@@ -12,4 +12,4 @@
 * 프론트 오버행(Front Overhang): 앞바퀴 중심에서 앞범퍼까지의 거리   
 * 리어 오버행(Rear Overhang): 뒷바퀴 중심에서 뒷범퍼까지의 거리   
 
-# 자동차 동역학
+# 차량 동역학

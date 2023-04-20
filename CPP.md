@@ -810,6 +810,63 @@ int main() {
 
 `s.find(20)`을 통해 원소의 존재 유무를 파악할 수 있다. 실행시간은 `O(log(N))`, 만약 원소가 존재하지 않는다면 `s.end()`를 리턴한다. 
 
+### Map (std::map)
+```cpp
+#include <iostream>
+#include <map>
+#include <string>
+
+template <typename K, typename V>
+void print_map(std::map<K, V>& m) {
+	for (auto itr = m.begin(); itr != m.end(); itr++) {
+		std::cout << itr->first << " " << itr->second << std::endl;
+	}
+}
+
+template <typename K, typename V>
+void search_and_print(std::map<K, V>& m, K key) {
+	auto itr = m.find(key);
+	if (itr != m.end()) {
+		std::cout << key << " ---> " << itr->second << std::endl;
+	}
+
+	else {
+		std::cout << key << "은(는) 목록에 없습니다." << std::endl;
+	}
+}
+
+int main() {
+	std::map<std::string, double> pitcher_list;
+
+	pitcher_list.insert(std::make_pair("차우찬", 3.04));
+	pitcher_list.insert(std::make_pair("장원준", 3.05));
+	pitcher_list.insert(std::make_pair("헥터", 3.09));
+
+	pitcher_list["니퍼트"] = 3.56;
+	pitcher_list["박종훈"] = 3.76;
+	pitcher_list["켈리"] = 3.90;
+
+	print_map(pitcher_list);
+	std::cout << "------------------------------" << std::endl;
+
+	// [] 연산자는, 맵에 없는 키를 참조하게 되면, 자동으로 값의 디폴트 생성자를 호출해서 원소를 추가해버린다.
+	// 원소에 대응되는 값을 바꾸고 싶다면 insert가 아닌 []연산자를 활용한다.
+	std::cout << "박세웅 방어율은? :: " << pitcher_list["박세웅"] << std::endl;
+
+	search_and_print(pitcher_list, std::string("오승환"));
+	search_and_print(pitcher_list, std::string("류현진"));
+}
+```
+`[]`연산자는 맵에 없는 키를 참조하게 되면, 자동으로 값의 디폴트 생성자를 호출해서 원소를 추가해버린다.\
+map역시 set처럼 중복된 원소를 허락하지 않는다. 이미, 같은 키가 원소로 들어있다면 나중에 오는 `insert`는 무시된다.\
+원소에 대응되는 값을 바꾸고 싶다면 `insert`가 아닌 `[]`연산자로 대응되는 값을 바꿔줄 수 있다.
+
+#### 결론
+* 데이터의 존재 유무만 궁금한 경우 $\rightarrow$ `set`
+* 중복 데이터를 허락할 경우 $\rightarrow$ `multiset`
+* 데이터에 대응되는 데이터를 저장하고 싶은 경우 $\rightarrow$ `map`
+* 중복 키를 허락할 경우 $\rightarrow$ `multimap`
+
 ## Iterator
 ```cpp
 #include <iostream>

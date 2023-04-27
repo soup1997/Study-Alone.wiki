@@ -141,3 +141,52 @@ requirements.txt 설치
 pip install -r requirements.txt 
 ```
 
+# CMake
+
+## 1. CMake 프로젝트 생성
+프로젝트 파일들을 위치시킬 디렉토리를 생성한다.
+```bash
+mkdir project
+cd project
+code .
+```
+## 2. CMakeLists.txt 생성
+CMakeLists.txt 파일은 프로젝트 경로마다 위치시켜야 한다. 문법에 대한 사항은 [링크](https://gist.github.com/dongbum/d1d49e38a20f9cf52ea39f9ce2702160) 참고
+```cpp
+cmake_minimum_required(VERSION 3.0.0)
+
+# create project
+project(pcl_tutorial VERSION 0.1.0)
+add_executable(pcl_tutorial main.cpp)
+
+# find packages
+find_package(PCL 1.10 REQUIRED)
+
+
+if(PCL_FOUND)
+  # [C/C++]>[General]>[Additional Include Directories]
+  include_directories( ${PCL_INCLUDE_DIRS} )
+
+  # [C/C++]>[Preprocessor]>[Preprocessor Definitions]
+  add_definitions( ${PCL_DEFINITIONS} )
+
+  # For Use Not PreCompiled Features 
+  #add_definitions( -DPCL_NO_PRECOMPILE )
+
+  # [Linker]>[General]>[Additional Library Directories]
+  link_directories( ${PCL_LIBRARY_DIRS} )
+
+  # [Linker]>[Input]>[Additional Dependencies]
+  target_link_libraries( pcl_tutorial ${PCL_LIBRARIES} )
+endif()
+```
+
+## 3. Build
+
+**단축키 (Ctrl + Shift + P)** `CMake: Build` 실행
+build 폴더 생성 후 `build/project` 실행파일이 생성된다. 해당 파일을 통해 코드를 실행할 수 있다.
+
+```bash
+cd ./build
+./project
+```

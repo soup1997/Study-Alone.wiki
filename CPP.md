@@ -925,4 +925,101 @@ int main() {
 * `std::vector<T>::reverse_iterator itr = vec.rbegin()`은 마지막 원소를 가리키는 반복자를 리턴
 * `std::vector<T>::reverse_iterator itr = vec.rend()`은 첫번째 원소를 가리키는 반복자를 리턴
 
+## Smart Pointer
+new 키워드를 사용해 동적으로 할당받은 메모리는, 반드시 delete 키워드를 사용하여 해제해야함. 메모리 누수(memory leak)로부터 프로그램의 안정성을 보장하기 위해 스마트 포인터라는 개념을 도입하였다. 스마트 포인터란 포인터처럼 동작하는 클래스 템플릿으로, 사용이 끝난 메모리를 자동으로 해제해 준다.
+
+> 보통 new 키워드를 사용해 기본 포인터(raw pointer)가 실제 메모리를 가리키도록 초기화한 후에, 기본 포인터를 스마트 포인터에 대입하여 사용한다.
+이렇게 정의된 스마트 포인터의 수명이 다하면, 소멸자는 delete 키워드를 사용하여 할당된 메모리를 자동으로 해제한다.
+따라서 new 키워드가 반환하는 주소값을 스마트 포인터에 대입하면, 따로 메모리를 해제할 필요가 없어진다.
+
+### unique_ptr
+unique_ptr은 하나의 스마트 포인터만이 특정 객체를 소유할 수 있도록, 객체에 소유권 개념을 도입한 스마트 포인터이다.
+```cpp
+unique_ptr<int> ptr01(new int(5)); // int형 unique_ptr인 ptr01을 선언하고 초기화함.
+
+auto ptr02 = move(ptr01);          // ptr01에서 ptr02로 소유권을 이전함.
+
+// unique_ptr<int> ptr03 = ptr01;  // 대입 연산자를 이용한 복사는 오류를 발생시킴. 
+
+ptr02.reset();                     // ptr02가 가리키고 있는 메모리 영역을 삭제함.
+
+ptr01.reset();                     // ptr01가 가리키고 있는 메모리 영역을 삭제함.
+```
+Person 객체를 가리키는 hong이라는 unique_ptr를 make_unique() 함수를 통해 생성하는 예제이다.
+```cpp
+#include <iostream>
+#include <memory>
+using namespace std;
+
+class Person {
+
+private:
+    string name_;
+    int age_;
+
+public:
+    Person(const string& name, int age); // 기초 클래스 생성자의 선언
+    ~Person() { cout << "소멸자가 호출되었습니다." << endl; }
+    void ShowPersonInfo();
+};
+
+int main(void) {
+    unique_ptr<Person> hong = make_unique<Person>("길동", 29);
+    hong->ShowPersonInfo();
+    return 0;
+}
+ 
+Person::Person(const string& name, int age) {
+    name_ = name;
+    age_ = age;
+    cout << "생성자가 호출되었습니다." << endl;
+}
+
+void Person::ShowPersonInfo() { cout << name_ << "의 나이는 " << age_ << "살입니다." << endl; }
+```
+```
+생성자가 호출되었습니다.
+길동의 나이는 29살입니다.
+소멸자가 호출되었습니다.
+```
+### shared_ptr
+shared_ptr은 하나의 특정 객체를 참조하는 스마트 포인터가 총 몇 개인지를 참조하는 스마트 포인터이다.\
+이렇게 참조하고 있는 스마트 포인터의 개수를 참조 횟수(reference count)라고 한다.\
+참조 횟수는 특정 객체에 새로운 shared_ptr이 추가될 때마다 1씩 증가하며, 수명이 다할 때마다 1씩 감소한다.\
+따라서 마지막 shared_ptr의 수명이 다하여, 참조 횟수가 0이 되면 delete 키워드를 사용하여 메모리를 자동으로 해제한다.
+
+```cpp
+shared_ptr<int> ptr01(new int(5)); // int형 shared_ptr인 ptr01을 선언하고 초기화함.
+
+cout << ptr01.use_count() << endl; // 1
+
+auto ptr02(ptr01);                 // 복사 생성자를 이용한 초기화
+
+cout << ptr01.use_count() << endl; // 2
+
+auto ptr03 = ptr01;                // 대입을 통한 초기화
+
+cout << ptr01.use_count() << endl; // 3  
+```
+Person 객체를 가리키는 hong이라는 shared_ptr를 make_shared() 함수를 통해 생성하는 예제이다.
+```cpp
+shared_ptr<Person> hong = make_shared<Person>("길동", 29);
+
+cout << "현재 소유자 수 : " << hong.use_count() << endl; // 1
+
+auto han = hong;
+
+cout << "현재 소유자 수 : " << hong.use_count() << endl; // 2
+
+han.reset(); // shared_ptr인 han을 해제함.
+
+cout << "현재 소유자 수 : " << hong.use_count() << endl; // 1
+```
+```
+생성자가 호출되었습니다.
+현재 소유자 수 : 1
+현재 소유자 수 : 2
+현재 소유자 수 : 1
+소멸자가 호출되었습니다.
+```
 ## Algorithm

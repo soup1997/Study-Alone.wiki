@@ -717,6 +717,24 @@ int main() {
 }
 ```
 벡터의 크기를 리턴하는 `size()`의 경우, 그 리턴하는 값의 타입은 `size_type` 멤버 타입으로 정의되어 있다.
+```cpp
+
+// 크기가 10인 벡터 선언
+std::vector<int> vec2(10);
+	
+// 크기가 10이고, 모든 원소가 3으로 초기화된 벡터 선언
+std::vector<int> vec3(10, 3);
+
+// 지정한 초기값으로 이루어진 크기가 5인 벡터 선언
+std::vector<int> vec4 = { 1,2,3,4,5 };
+
+// 벡터 배열 생성(행은 가변인지만, 열은 고정)
+std::vector<int> vec5[] = { {1,2},{3,4} };
+	
+// 2차원 벡터 생성(행과 열 모두 가변)
+std::vector<std::vector<int>> vec6;
+```
+![image](https://user-images.githubusercontent.com/86957779/235875868-4740e5ca-9b82-4927-9c8d-684d61e7a97a.png)
 
 ### Deque (std::deque)
 ```cpp

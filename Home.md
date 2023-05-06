@@ -12,4 +12,4 @@
 * 프론트 오버행(Front Overhang): 앞바퀴 중심에서 앞범퍼까지의 거리   
 * 리어 오버행(Rear Overhang): 뒷바퀴 중심에서 뒷범퍼까지의 거리   
 
-# 차량 동역학
+# CAN(Controller Area Network)

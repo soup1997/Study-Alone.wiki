@@ -44,7 +44,7 @@ R & t\\
 
 # 3D Rotation Matrix
 3D rotation matrices can be obtainded from these three using matrix multiplication.\
-Generally, ZYX rotation a roation is used. whose yaw, pitch, and roll angles are $\alpha, \beta$ and $\gamma$ respectively. 
+**Generally, ZYX rotation a roation is used.** whose yaw, pitch, and roll angles are $\alpha, \beta$ and $\gamma$ respectively. 
 1. 기준 좌표계(Global Coordinate)을 X축(Roll)을 기준으로 $\gamma$ 만큼 회전
 2. 기준 좌표계(Global Coordinate)을 Y축(Pitch)을 기준으로 $\beta$ 만큼 회전
 3. 기준 좌표계(Global Coordinate)을 Z축(Yaw)을 기준으로 $\alpha$ 만큼 회전
@@ -75,3 +75,15 @@ control input($u_t$)이 이전 state($x_{t-1}$)을 현재 state($x_t$)로 변화
 * $z_t=(z_t^1, \dots, z_t^k)$: Scan $z$ consists of $K$ measurements.
 * $p(z_t|x_t)=\Pi_{i=1}^kp(z_{t}^i|x_t)$: Individual measurements are independent given the robot position
 
+# Quaternion Kinematics
+$Q = q_w+q_xi+q_yj+q_zk \Leftrightarrow Q=q_w+\boldsymbol{q_v}$
+
+where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be posed as a sum **scalar($q_w$) + vector($\boldsymbol{q_v}$).**
+1. $q^{*}=q_w-\boldsymbol{q_v}$
+2. For unit quaternions, $||q||=1$, and therefore $q^{-1}=q^{*}$. 
+3. ![image](https://github.com/soup1997/Study-Alone/assets/86957779/f36b2f6e-cfe4-4a0a-bc53-24bdddff000b)
+
+## The Rotation group and the rotation matrix
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/96e6b351-b3ac-4d35-bbc5-9f5a86b665a5)
+
+for a rigid body motion $det(\boldsymbol{R})=1$

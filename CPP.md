@@ -943,8 +943,6 @@ int main() {
 * `std::vector<T>::reverse_iterator itr = vec.rbegin()`은 마지막 원소를 가리키는 반복자를 리턴
 * `std::vector<T>::reverse_iterator itr = vec.rend()`은 첫번째 원소를 가리키는 반복자를 리턴
 
-## Algorithm
-
 # Smart Pointer
 new 키워드를 사용해 동적으로 할당받은 메모리는, 반드시 delete 키워드를 사용하여 해제해야함. 메모리 누수(memory leak)로부터 프로그램의 안정성을 보장하기 위해 스마트 포인터라는 개념을 도입하였다. 스마트 포인터란 포인터처럼 동작하는 클래스 템플릿으로, 사용이 끝난 메모리를 자동으로 해제해 준다.
 

@@ -65,7 +65,7 @@ R & t\\
 
 # 3D Rotation Matrix
 3D rotation matrices can be obtainded from these three using matrix multiplication.\
-**Generally, ZYX rotation a roation is used.** whose yaw, pitch, and roll angles are $\alpha, \beta$ and $\gamma$ respectively. 
+**Generally, ZYX rotation is used.** whose yaw, pitch, and roll angles are $\alpha, \beta$ and $\gamma$ respectively. 
 1. 기준 좌표계(Global Coordinate)을 X축(Roll)을 기준으로 $\gamma$ 만큼 회전
 2. 기준 좌표계(Global Coordinate)을 Y축(Pitch)을 기준으로 $\beta$ 만큼 회전
 3. 기준 좌표계(Global Coordinate)을 Z축(Yaw)을 기준으로 $\alpha$ 만큼 회전

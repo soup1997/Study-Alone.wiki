@@ -1,14 +1,14 @@
 # Motion model: $p(x_t|x_{t-1},u_t)$
 control input($u_t$)이 이전 state($x_{t-1}$)을 현재 state($x_t$)로 변화시킬 사후확률(posterior probability), 스테이트 전이 확률을 의미한다.
 
-## `odometry-based model`
+## odometry-based model
 자동차의 바퀴에 장착된 wheel encoder의 센서 데이터를 이용한 모델, 모션 명령을 실행한 후에만 센서 값을 얻을 수 있기 때문에 추정을 위해 적용한다.
 * $u=<\delta_{rot1}, \delta_{rot2}, \delta{trans}>$\
 ![image](https://user-images.githubusercontent.com/86957779/231982798-a68bb236-0d3b-4c91-ae94-4b12330dbfc4.png)
 ![image](https://user-images.githubusercontent.com/86957779/231984206-5f83b670-88e4-4ba6-8b49-72f34ecf2aab.png)
 
 
-## `velocity-based model`
+## velocity-based model
 자동차의 무게중심 또는 후륜중앙에 부착된 imu와 같은 관성 센서를 이용한 모델
 * $u=(v, w)^T$, where $v$ is translation velocity and $w$ is rotational velocity
 ![image](https://user-images.githubusercontent.com/86957779/231981917-cb803dec-f6f4-4313-a581-5e6babf4cfcc.png)
@@ -151,6 +151,9 @@ EulerAngles ToEulerAngles(Quaternion q) {
     return angles;
 }
 ```
+
+## Exponential Coordinate of Rotations
+[참고할 링크](https://keunjun.blog/2018/10/12/%EB%A1%9C%EA%B3%B5%EC%9E%85-05-rigid-body-motions-exponential-coordinate-representation-of-rotation/)
 
 
 

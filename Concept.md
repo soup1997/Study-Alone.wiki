@@ -84,9 +84,10 @@ R & t\\
 $Q = q_w+q_xi+q_yj+q_zk \Leftrightarrow Q=q_w+\boldsymbol{q_v}$
 
 where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be posed as a sum **scalar($q_w$) + vector($\boldsymbol{q_v}$).**
-1. $q^{*}=q_w-\boldsymbol{q_v}$
-2. For unit quaternions, $||q||=1$, and therefore $q^{-1}=q^{*}$. 
-3. ![image](https://github.com/soup1997/Study-Alone/assets/86957779/f36b2f6e-cfe4-4a0a-bc53-24bdddff000b)
 
 ## The Rotation group and the rotation matrix
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/96e6b351-b3ac-4d35-bbc5-9f5a86b665a5)
+
+$$q=\begin{bmatrix}q_w&q_x&q_y&q_z\end{bmatrix}^T$$
+* $q^{*}=q_w-\boldsymbol{q_v}$
+* For unit quaternions, $||q||=1$, and therefore $q^{-1}(inverse) = q^{*}(conjugate)$. 

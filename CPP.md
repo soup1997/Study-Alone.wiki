@@ -879,6 +879,15 @@ int main() {
 map역시 set처럼 중복된 원소를 허락하지 않는다. 이미, 같은 키가 원소로 들어있다면 나중에 오는 `insert`는 무시된다.\
 원소에 대응되는 값을 바꾸고 싶다면 `insert`가 아닌 `[]`연산자로 대응되는 값을 바꿔줄 수 있다.
 
+```cpp
+# Value를 기준으로 정렬, map을 vector로 옮겨줘야함
+# comp 함수는 오름차순은 < , 내림차순은 > 형태이다. 다른 블로그에서 보았는데 < 모양이 크레센도와 닮았으니 뒤로 갈수록 큰값이 존재한다고 생각하면 외우기 쉽다.
+map<char, int> m;
+vector<pair<char,  int>> v(m.begin(), m.end());
+
+sort(v.begin(), v.end(), comp);
+```
+
 ### 결론
 * 데이터의 존재 유무만 궁금한 경우 $\rightarrow$ `set`
 * 중복 데이터를 허락할 경우 $\rightarrow$ `multiset`

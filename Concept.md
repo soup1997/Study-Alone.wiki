@@ -98,6 +98,7 @@ where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be p
 
 ## Conversion between Quaternion and Euler angles
 
+### Euler angles to Quaternion
 * If the axis of rotation is the x-axis
 >> $q_w = cos(\alpha/2)$, $q_x = sin(\alpha/2) * 1$, $q_y = sin(\alpha/2) * 0$, $q_z = sin(\alpha/2) * 0$
 
@@ -109,8 +110,50 @@ where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be p
 
 where $\alpha$ is rotation angle.
 
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/0b8e8b9c-92f5-4b86-bb78-8e51b294e614)
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/7ab386e0-8e5a-4d83-aa41-c8d7d23ea8d6)
+
+### Quaternion to Euler angles
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/eedf3d69-859c-4d39-8422-dd69e4708c87)
 
 
+```cpp
+#define _USE_MATH_DEFINES
+#include <cmath>
+
+struct Quaternion {
+    double w, x, y, z;
+};
+
+struct EulerAngles {
+    double roll, pitch, yaw;
+};
+
+// this implementation assumes normalized quaternion
+// converts to Euler angles in 3-2-1 sequence
+EulerAngles ToEulerAngles(Quaternion q) {
+    EulerAngles angles;
+
+    // roll (x-axis rotation)
+    double sinr_cosp = 2 * (q.w * q.x + q.y * q.z);
+    double cosr_cosp = 1 - 2 * (q.x * q.x + q.y * q.y);
+    angles.roll = std::atan2(sinr_cosp, cosr_cosp);
+
+    // pitch (y-axis rotation)
+    double sinp = std::sqrt(1 + 2 * (q.w * q.y - q.x * q.z));
+    double cosp = std::sqrt(1 - 2 * (q.w * q.y - q.x * q.z));
+    angles.pitch = 2 * std::atan2(sinp, cosp) - M_PI / 2;
+
+    // yaw (z-axis rotation)
+    double siny_cosp = 2 * (q.w * q.z + q.x * q.y);
+    double cosy_cosp = 1 - 2 * (q.y * q.y + q.z * q.z);
+    angles.yaw = std::atan2(siny_cosp, cosy_cosp);
+
+    return angles;
+}
+```
 
 
 

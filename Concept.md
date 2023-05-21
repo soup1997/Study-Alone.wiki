@@ -99,6 +99,7 @@ where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be p
 ## Conversion between Quaternion and Euler angles
 
 ### Euler angles to Quaternion
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/7ab386e0-8e5a-4d83-aa41-c8d7d23ea8d6)
 * If the axis of rotation is the x-axis
 >> $q_w = cos(\alpha/2)$, $q_x = sin(\alpha/2) * 1$, $q_y = sin(\alpha/2) * 0$, $q_z = sin(\alpha/2) * 0$
 
@@ -109,10 +110,6 @@ where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be p
 >> $q_w = cos(\alpha/2)$, $q_x = sin(\alpha/2) * 0$, $q_y = sin(\alpha/2) * 0$, $q_z = sin(\alpha/2) * 1$
 
 where $\alpha$ is rotation angle.
-
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/0b8e8b9c-92f5-4b86-bb78-8e51b294e614)
-
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/7ab386e0-8e5a-4d83-aa41-c8d7d23ea8d6)
 
 ### Quaternion to Euler angles
 

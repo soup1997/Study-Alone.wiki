@@ -69,11 +69,10 @@ R & t\\
 1. 기준 좌표계(Global Coordinate)을 X축(Roll)을 기준으로 $\gamma$ 만큼 회전
 2. 기준 좌표계(Global Coordinate)을 Y축(Pitch)을 기준으로 $\beta$ 만큼 회전
 3. 기준 좌표계(Global Coordinate)을 Z축(Yaw)을 기준으로 $\alpha$ 만큼 회전
+
 <div align='center'>
 
 ![image](https://user-images.githubusercontent.com/86957779/229416315-b7e5a595-3f3a-4bd5-af54-29906cd541cd.png)
-
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/f3e0f63a-2c37-4cf9-ae94-8cfc8468e942)
 
 </div>
 
@@ -82,7 +81,14 @@ R & t\\
 - Sets that satisfy the properties of rotation matrix belongs to **SO(3)** (Special Orthogonal Group).
 - SO(3) groups can only express rotations. The 4X4 matrix must be considered to represent Translation, It should be extended to homogeneous coordinate.
 - In this 4X4 matrix, the determinant = +1 of R(rotation), and the group that forms the affine rigid motion is called SE(3).
+
 # Quaternion Kinematics
+<div align='center'>
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/f3e0f63a-2c37-4cf9-ae94-8cfc8468e942)
+
+</div>
+
 $$q=\begin{bmatrix}q_w&q_x&q_y&q_z\end{bmatrix}^T$$
 
 $Q = q_w+q_xi+q_yj+q_zk \Leftrightarrow Q=q_w+\boldsymbol{q_v}$

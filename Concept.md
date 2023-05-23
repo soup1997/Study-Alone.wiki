@@ -73,6 +73,8 @@ R & t\\
 
 ![image](https://user-images.githubusercontent.com/86957779/229416315-b7e5a595-3f3a-4bd5-af54-29906cd541cd.png)
 
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/f3e0f63a-2c37-4cf9-ae94-8cfc8468e942)
+
 </div>
 
 - Rotation matrix has has inverse matrix and transposed matrix which indicates roration in the opposite direction. 

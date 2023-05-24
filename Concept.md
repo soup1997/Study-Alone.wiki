@@ -19,49 +19,18 @@ control input($u_t$)이 이전 state($x_{t-1}$)을 현재 state($x_t$)로 변화
 * $z_t=(z_t^1, \dots, z_t^k)$: Scan $z$ consists of $K$ measurements.
 * $p(z_t|x_t)=\Pi_{i=1}^kp(z_{t}^i|x_t)$: Individual measurements are independent given the robot position
 
-# Homogeneous Coordinate (동차 좌표계)
-* n차원의 좌표를 n+1개의 좌표로 나타내는 것
-* 좌측은 `Homogeneous coordinate` 우측은 `Cartesian(Euclidean) coordinate`을 의미한다.
+# The Rotation Group SO(3)
+3차원 공간에서 `SO(3)` 군은 원점을 중심으로 회전하는 연산에 대한 군을 말한다. 이는 로보틱스에서 강체(rigid body)의 움직임 중 회전을 표현하는데 주로 사용된다. rigid body motion이란 물체의 형태가 변화하지 않아서 각도, 상대적인 회전량, 거리 등이 보존되는 움직임을 의미한다.
 
-$$X=
-\begin{bmatrix}
-u\\
-v\\
-w 
-\end{bmatrix} 
-= w\begin{bmatrix}
-x\\
-y\\
-1
-\end{bmatrix}
-= \begin{bmatrix}
-x\\
-y\\
-1
-\end{bmatrix} 
-\Leftrightarrow 
-X = \begin{bmatrix} 
-x\\ 
-y \end{bmatrix}$$
+- `SO(3)`군은 일반적으로 회전행렬(rotation matrix)를 사용하여 표기한다. 
+- Quaternion을 사용하여 `SO(3)`를 표기하는 방법 또한 널리 사용된다. 
 
-* 3차원에서의 회전행렬(Rotation matrix)와 평행 이동행렬(translation matrix) 다음과 같이 정의된다.  
- 
- $$R^{3D}(w, \phi, \kappa)=R_z^{3D}(\kappa)R_y^{3D}(\phi)R_x^{3D}(w)$$
+## SO(3) group properties
+- 회전행렬의 직교 성질: $R^TR=I=RR^T$
+- 회전행렬의 역행렬은 전지행렬과 동일: $R^-1=R^T$
+- 강체의 움직임: $det(R)=1$
+- 합성은 행렬의 곱셈 연산: $R_1\cdot R_2=R_3\in SO(3)$
 
-$$t=
-\begin{bmatrix}
-t_x\\
-t_y\\
-t_z\end{bmatrix}$$
-
-* 따라서 3차원에서의 최종적으로 물체의 회전과 이동을 한번에 표현하는 homogeneous transformation matrix는 다음과 같다.   
-
-$$M=
-\lambda
-\begin{bmatrix}
-R & t\\
-0^T & 1
-\end{bmatrix}$$
 
 # 3D Rotation Matrix
 3D rotation matrices can be obtainded from these three using matrix multiplication.\
@@ -77,9 +46,8 @@ R & t\\
 </div>
 
 - Rotation matrix has has inverse matrix and transposed matrix which indicates roration in the opposite direction. 
-- For a rigid body motion $det(\boldsymbol{R})=1$
-- Sets that satisfy the properties of rotation matrix belongs to **SO(3)** (Special Orthogonal Group).
-- SO(3) groups can only express rotations. The 4X4 matrix must be considered to represent Translation, It should be extended to homogeneous coordinate.
+- Sets that satisfy the properties of rotation matrix belongs to `SO(3)` (Special Orthogonal Group).
+- `SO(3)` groups can only express rotations. The 4X4 matrix must be considered to represent Translation, It should be extended to homogeneous coordinate.
 - In this 4X4 matrix, the determinant = +1 of R(rotation), and the group that forms the affine rigid motion is called SE(3).
 
 # Quaternion Kinematics
@@ -159,3 +127,47 @@ EulerAngles ToEulerAngles(Quaternion q) {
     return angles;
 }
 ```
+
+# Homogeneous Coordinate (동차 좌표계)
+* n차원의 좌표를 n+1개의 좌표로 나타내는 것
+* 좌측은 `Homogeneous coordinate` 우측은 `Cartesian(Euclidean) coordinate`을 의미한다.
+
+$$X=
+\begin{bmatrix}
+u\\
+v\\
+w 
+\end{bmatrix} 
+= w\begin{bmatrix}
+x\\
+y\\
+1
+\end{bmatrix}
+= \begin{bmatrix}
+x\\
+y\\
+1
+\end{bmatrix} 
+\Leftrightarrow 
+X = \begin{bmatrix} 
+x\\ 
+y \end{bmatrix}$$
+
+* 3차원에서의 회전행렬(Rotation matrix)와 평행 이동행렬(translation matrix) 다음과 같이 정의된다.  
+ 
+ $$R^{3D}(w, \phi, \kappa)=R_z^{3D}(\kappa)R_y^{3D}(\phi)R_x^{3D}(w)$$
+
+$$t=
+\begin{bmatrix}
+t_x\\
+t_y\\
+t_z\end{bmatrix}$$
+
+* 따라서 3차원에서의 최종적으로 물체의 회전과 이동을 한번에 표현하는 homogeneous transformation matrix는 다음과 같다.   
+
+$$M=
+\lambda
+\begin{bmatrix}
+R & t\\
+0^T & 1
+\end{bmatrix}$$

@@ -63,8 +63,9 @@ $Q = q_w+q_xi+q_yj+q_zk \Leftrightarrow Q=q_w+\boldsymbol{q_v}$
 
 where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be posed as a sum **scalar($q_w$) + vector($\boldsymbol{q_v}$).**
 
-## Quaternion Multiply(Product)
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/cf003249-b715-4a6a-bae4-b9892b4956b0)
+## Quaternion Product
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/6cb5bed9-590b-4d7e-9c0c-e3aabb9319cb)
+
 
 ## The Rotation group and the rotation matrix
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/96e6b351-b3ac-4d35-bbc5-9f5a86b665a5)

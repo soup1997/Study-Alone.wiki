@@ -27,7 +27,7 @@ control input($u_t$)이 이전 state($x_{t-1}$)을 현재 state($x_t$)로 변화
 
 ## SO(3) group properties
 - 회전행렬의 직교 성질: $R^TR=I=RR^T$
-- 회전행렬의 역행렬은 전지행렬과 동일: $R^-1=R^T$
+- 회전행렬의 역행렬은 전지행렬과 동일: $R^{-1}=R^T$
 - 강체의 움직임: $det(R)=1$
 - 합성은 행렬의 곱셈 연산: $R_1\cdot R_2=R_3\in SO(3)$
 

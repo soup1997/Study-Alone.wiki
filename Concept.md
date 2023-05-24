@@ -32,7 +32,7 @@ control input($u_t$)이 이전 state($x_{t-1}$)을 현재 state($x_t$)로 변화
 - 합성은 행렬의 곱셈 연산: $R_1\cdot R_2=R_3\in SO(3)$
 
 
-# 3D Rotation Matrix
+## 3D Rotation Matrix
 3D rotation matrices can be obtainded from these three using matrix multiplication.\
 **Generally, ZYX rotation is used.** yaw, pitch, and roll angles are $\alpha, \beta$ and $\gamma$ respectively. 
 1. 기준 좌표계(Global Coordinate)을 X축(Roll)을 기준으로 $\gamma$ 만큼 회전
@@ -72,9 +72,7 @@ where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be p
 * $q^{*}=q_w-\boldsymbol{q_v}$
 * For unit quaternions, $||q||=1$, and therefore $q^{-1}(inverse) = q^{*}(conjugate)$. 
 
-## Conversion between Quaternion and Euler angles
-
-### Euler angles to Quaternion
+## Euler angles to Quaternion
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/7ab386e0-8e5a-4d83-aa41-c8d7d23ea8d6)
 * If the axis of rotation is the x-axis
 >> $q_w = cos(\alpha/2)$, $q_x = sin(\alpha/2) * 1$, $q_y = sin(\alpha/2) * 0$, $q_z = sin(\alpha/2) * 0$
@@ -87,7 +85,7 @@ where $\boldsymbol{q_v}$ is vector $(x, y, z)$. Therefore, a quaternion can be p
 
 where $\alpha$ is rotation angle.
 
-### Quaternion to Euler angles
+## Quaternion to Euler angles
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/eedf3d69-859c-4d39-8422-dd69e4708c87)
 

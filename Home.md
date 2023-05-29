@@ -12,6 +12,10 @@
 * 프론트 오버행(Front Overhang): 앞바퀴 중심에서 앞범퍼까지의 거리   
 * 리어 오버행(Rear Overhang): 뒷바퀴 중심에서 뒷범퍼까지의 거리   
 
+# Reference Coordinate Systems
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/cd0c8331-7911-4245-b01f-eba6a5a40eec)
+
+
 # CAN(Controller Area Network)
 CAN is a serial communications protocol which efficiently supports distributed realtime control with a very high level of security.
 

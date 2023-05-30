@@ -3,3 +3,30 @@
 
 # Fork로 협업하는 법
 🔹 [Fork로 협업하는 법](https://devlibrary00108.tistory.com/45)
+
+# .gitignore
+
+1. 특정파일 test.txt 제외하기
+```bash
+test.txt
+```
+2. 현재 경로에 있는 test.txt만 제외하기
+```bash
+/test.txt
+```
+3. 특정 폴더안의 파일 모두 제외하기
+```bash
+.vscode/
+```
+4. 특정 경로의 특정 파일 제외하기
+```bash
+folder/test.txt
+```
+5. 특정 확장자 파일 모두 제외하기
+```bash
+*.txt
+```
+6. 예외 만들기
+```bash
+!test.txt
+```

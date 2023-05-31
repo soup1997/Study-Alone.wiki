@@ -1077,7 +1077,7 @@ Eigen::MatrixXd C = (B * A).inverse();// computer the inverse of BA, which is a 
 ```
 
 ## Dot product and cross product
-
+```cpp
 Eigen::Vector3d v(1, 2, 3);
 Eigen::Vector3d w(0, 1, 2);
 
@@ -1093,7 +1093,6 @@ std::cout << "The element at fourth row and 7the column is " << A(3, 6) << std::
 Eigen::MatrixXd B = A.block(1, 2, 3, 3); // block(start rows, startcols, num_rows, num_cols)
 std::cout << "Take sub-matrix whose upper left corner is A(1, 2)" << std::endl << B << std::endl;
 
-
 Eigen::VectorXd a = A.col(1); // take the second column of A
 Eigen::VectorXd b = B.row(0); // take the first row of B
 
@@ -1107,12 +1106,8 @@ Eigen::VectorXd d = b.tail(2);// take the last two elements of b
 Eigen::Quaterniond q(2, 0, 1, -3); 
 std::cout << "This quaternion consists of a scalar " << q.w() << " and a vector " << std::endl << q.vec() << std::endl;
 
-
-
 q.normalize();
 std::cout << "To represent rotation, we need to normalize it such that its length is " << q.norm() << std::endl;
-
-
 
 Eigen::Vector3d v(1, 2, -1);
 Eigen::Quaterniond p;
@@ -1127,7 +1122,6 @@ std::cout << "We can now use it to rotate a vector " << std::endl << v << " to "
 Eigen::Matrix3d R = q.toRotationMatrix(); // convert a quaternion to a 3x3 rotation matrix
 std::cout << "Compare with the result using an rotation matrix " << std::endl << R * v << std::endl;
 
- 
 Eigen::Quaterniond a = Eigen::Quterniond::Identity();
 Eigen::Quaterniond b = Eigen::Quterniond::Identity();
 

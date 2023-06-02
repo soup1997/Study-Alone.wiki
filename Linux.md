@@ -183,10 +183,14 @@ endif()
 
 ## 3. Build
 
-**단축키 (Ctrl + Shift + P)** `CMake: Build` 실행
-build 폴더 생성 후 `build/project` 실행파일이 생성된다. 해당 파일을 통해 코드를 실행할 수 있다.
+1. **단축키 (Ctrl + Shift + P)** 누른 후에 `CMake: Build` 실행 
+2. 또는 build폴더로 디렉토리 변경 후 
+```bash
+make
+``` 
+build 폴더 생성 후 `build/projectName` 파일이 생성된다. 해당 파일이 실행파일이며 코드의 결과를 확인할 수 있다.
 
 ```bash
 cd ./build
-./project
+./projectName
 ```

@@ -188,7 +188,7 @@ endif()
 ```bash
 make
 ``` 
-build 폴더 생성 후 `build/projectName` 파일이 생성된다. 해당 파일이 실행파일이며 코드의 결과를 확인할 수 있다.
+make 완료 후 `build/projectName` 파일이 생성된다. 해당 파일이 실행파일이며 코드의 결과를 확인할 수 있다.
 
 ```bash
 cd ./build

@@ -30,3 +30,6 @@ folder/test.txt
 ```bash
 !test.txt
 ```
+
+# Git, Pull/Push할 때 id password 묻지 않게 하기
+🔹 [Git, Pull/Push할 때 id password 묻지 않게 하기](https://pinedance.github.io/blog/2019/05/29/Git-Credential)

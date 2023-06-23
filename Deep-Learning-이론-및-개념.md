@@ -9,7 +9,7 @@
 4D 입력(채널 차원이 추가된 2D 입력의 mini batch)에 배치 정규화를 적용한다. 학습 과정에서 각 배치 단위 별로 데이터가 다양한 분포를 가지더라도 각 배치별로 평균과 분산을 이용해 정규화하는 것을 뜻한다.
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/fb7dcc91-ce0e-4b67-a711-4002be30911e)
-
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/87464880-2025-4400-89ce-cc7042a2976b)
 * 각 계층에서는 입력으로 feature를 받고 그 feature는 cnn이나 fully connected 연산을 거친 뒤 activation과정을 거친다.
 * 학습 과정에서 batch 단위로 학습을 하게 되면 batch 단위간 또는 layer간 데이터 분포가 달라질 수 있다.
 * 따라서 아래의 그림에서 batch단위나 layer에 따라서 입력 값의 분포가 모두 다르지만 정규화를 통하여 분포를 zero mean gaussian 형태로 만든다.
@@ -84,8 +84,6 @@ Regularization에서는 Loss 함수를 다음과 같이 변형하여 사용합�
 
 ---
 # Loss function
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/87464880-2025-4400-89ce-cc7042a2976b)
-
 ## What Are L1 and L2 Loss Functions?   
 ![image](https://user-images.githubusercontent.com/86957779/220552127-7af1a4da-1606-4972-918e-7bae210d4aed.png)
 

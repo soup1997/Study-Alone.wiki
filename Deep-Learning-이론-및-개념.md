@@ -85,7 +85,8 @@ Regularization에서는 Loss 함수를 다음과 같이 변형하여 사용합�
 ---
 # Loss function
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/87464880-2025-4400-89ce-cc7042a2976b)
-# What Are L1 and L2 Loss Functions?   
+
+## What Are L1 and L2 Loss Functions?   
 ![image](https://user-images.githubusercontent.com/86957779/220552127-7af1a4da-1606-4972-918e-7bae210d4aed.png)
 
 Generally, `L2 Loss Function(Euclidean loss function, Squared Error)` is preferred in most of the cases. 

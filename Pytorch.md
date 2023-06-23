@@ -1,3 +1,26 @@
+# Grdient
+* [Pytorch의 Gradient란?](https://gaussian37.github.io/dl-pytorch-gradient/)
+
+# CNN
+## Transform
+이미지를 변형(transform)을 적용해서 데이터를 조작하고 학습에 적합하게 만든다는 것이 큰 개념이다.
+
+```python
+import torchvision.transforms as T
+
+# 이미지 전처리 작업을 정의
+preprocess = T.Compose([
+    T.Resize((256, 256)), # resize to (256, 256)
+    T.RandomHorizontalFlip(), # 
+    T.ToTensor(), # normalization with range [0, 1]
+    T.Normalize((0.5), (0.5)) # 각 채널별 평균을 뺀뒤 표준편차로 나누어 표준화를 진행, standarazation에 가까움 
+])
+
+# 이미지에 전처리 작업 적용
+image = Image.open('image.jpg')
+imge = preprocess(image)
+```
+
 # LSTM
 ```python
 class Net(nn.Module):
@@ -97,7 +120,4 @@ $h_t=o_t\odot\tanh(c_t)$
 * `input_size`: 입력으로 주어지는 데이터의 feature의 갯수   
 
 * `hidden_size`: hidden state $h$의 벡터 크기   
-
-# Grdient
-🔹 [Pytorch의 Gradient란?](https://gaussian37.github.io/dl-pytorch-gradient/)
 

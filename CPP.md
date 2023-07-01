@@ -1133,6 +1133,7 @@ c.y() = a.y() + b.y();
 c.z() = a.z() + b.z();
 ```
 
+## Basic Usage
 ```
 #include <Eigen/Dense>
 

@@ -15,7 +15,8 @@
 
 
 # CAN(Controller Area Network)
-CAN is a serial communications protocol which efficiently supports distributed realtime control with a very high level of security.
+* [CAN 개요 설명](http://www.fescaro.com/ko/archives/249/#:~:text=CAN(Controller%20Area%20Network)%EC%9D%B4%EB%9E%80,%EC%9D%84%20%EC%82%AC%EC%9A%A9%ED%95%98%EC%97%AC%20%ED%86%B5%EC%8B%A0%ED%95%A9%EB%8B%88%EB%8B%A4.)
+* CAN is a serial communications protocol which efficiently supports distributed realtime control with a very high level of security.
 
 ## Standard CAN
 ![image](https://user-images.githubusercontent.com/86957779/236607321-1c647c9a-a41d-4e33-84a7-36ec636c5e64.png)

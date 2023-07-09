@@ -46,7 +46,7 @@ $Ax-b=0$의 근사해를 찾는 최소 자승 문제(`least-squares`)로 변경�
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/ae5d82c3-a88f-4c27-80b7-a20de4d42b7f)
 
 # Non-linear optimization theorem
-SLAM 시스템에서 자주 접하는 선형 시스템의 형태인 `Over-determined`시스템을 푸는 방법이다. 근사해를 찾기 위한 대표적인 방법으로 경사 하강법(`Gradient descent method), 가우스-뉴턴법(`Gauss-Newton method`), 이 둘의 조합인 르벤버그-마쿼트법(`Levenberg-Marquardt method`)가 존재한다.
+SLAM 시스템에서 자주 접하는 선형 시스템의 형태인 `Over-determined`시스템을 푸는 방법이다. 근사해를 찾기 위한 대표적인 방법으로 경사 하강법(`Gradient descent method`), 가우스-뉴턴법(`Gauss-Newton method`), 마지막으로 이 둘의 조합인 르벤버그-마쿼트법(`Levenberg-Marquardt method`)가 존재한다.
 
 ## Least suqare problem
 

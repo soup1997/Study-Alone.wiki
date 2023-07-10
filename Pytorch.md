@@ -1,8 +1,16 @@
-# Grdient
-* [Pytorch의 Gradient란?](https://gaussian37.github.io/dl-pytorch-gradient/)
+# Dataset
+```python
+class CustomDataset(torch.utils.data.Dataset): 
+  def __init__(self):
+  데이터셋의 전처리를 해주는 부분
 
-# CNN
-## Transform
+  def __len__(self):
+  데이터셋의 길이. 즉, 총 샘플의 수를 적어주는 부분
+
+  def __getitem__(self, idx): 
+  데이터셋에서 특정 1개의 샘플을 가져오는 함수
+```
+# Transform
 이미지를 변형(transform)을 적용해서 데이터를 조작하고 학습에 적합하게 만든다는 것이 큰 개념이다.
 
 ```python
@@ -20,6 +28,8 @@ preprocess = T.Compose([
 image = Image.open('image.jpg')
 imge = preprocess(image)
 ```
+# Grdient
+* [Pytorch의 Gradient란?](https://gaussian37.github.io/dl-pytorch-gradient/)
 
 # LSTM
 ```python
@@ -120,16 +130,3 @@ $h_t=o_t\odot\tanh(c_t)$
 * `input_size`: 입력으로 주어지는 데이터의 feature의 갯수   
 
 * `hidden_size`: hidden state $h$의 벡터 크기   
-
-## Dataset
-```python
-class CustomDataset(torch.utils.data.Dataset): 
-  def __init__(self):
-  데이터셋의 전처리를 해주는 부분
-
-  def __len__(self):
-  데이터셋의 길이. 즉, 총 샘플의 수를 적어주는 부분
-
-  def __getitem__(self, idx): 
-  데이터셋에서 특정 1개의 샘플을 가져오는 함수
-```

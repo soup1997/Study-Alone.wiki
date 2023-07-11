@@ -13,7 +13,7 @@ SLAM에서 접할 수 있는 선형대수 문제에는 크게 비동차 시스�
 
 2. overdetermined ($x^*=argmin||Ax-b||$)\
 행렬 A의 행의 크기가 열의 크기보다 큰 경우를 의미하며, 실제 세계에서 자주 발생하는 일반적인 경우이다. 모든 단서를 만족시키는 정확한 solution이 존재하지 않으며 
-$Ax-b=0$의 근사해를 찾는 최소 자승 문제(`least-squares`)로 변경할 수 있다.
+$Ax-b=0$의 근사해를 찾는 최소 자승 문제(`least-square`)로 변경할 수 있다.
 
 3. underdetermined\
 행렬 A의 행의 크기가 열의 크기보다 작은 경우를 의미, 미지수의 개수가 단서의 개수보다 많은 경우이며 무한히 많은 해가 존재하거나 이 시스템을 만족시키는 해가 존재하지 않을 수 있다.
@@ -49,6 +49,30 @@ $Ax-b=0$의 근사해를 찾는 최소 자승 문제(`least-squares`)로 변경�
 SLAM 시스템에서 자주 접하는 선형 시스템의 형태인 `Over-determined`시스템을 푸는 방법이다. 근사해를 찾기 위한 대표적인 방법으로 경사 하강법(`Gradient descent method`), 가우스-뉴턴법(`Gauss-Newton method`), 마지막으로 이 둘의 조합인 르벤버그-마쿼트법(`Levenberg-Marquardt method`)가 존재한다.
 
 ## Least suqare problem
+Over-determined 시스템은 단서의 개수가 미지수의 개수보다 많을 때 만들어지는 선형 시스템이고 모든 단서를 만족시키는 엄밀해가 존재하지 않는 경우이다. 따라서 모든 단서에 대해 어느 정도 만족시키는 근사해를 찾는다. 예시로 다음과 같은 수식을 선형시스템으로 표현하면 다음과 같다.
+> $ax_{i}^2+bx_i+c=y_i$
+
+>![image](https://github.com/soup1997/Study-Alone/assets/86957779/1377a5a2-4dfe-4fb2-9d60-8f553468b7c8)
+
+이는 $Ax=b$형태의 `Over-determined` 선형 시스템이다!
+
+이러한 시스템의 엄밀해를 찾는 것은 다시 말하면 모든 포인트들을 지나가는 직선의 방정식을 찾는 것과 같고 그런 해는 대수적으로 불가능한 해이다.
+따라서 이 시스템을 최소 제곱 문제로 변형하여 근사해를 찾는 문제로 만들기 위해서 각 포인트들의 실제 관측값과 예측 값 사이의 차이를 나타내는 기본 오차를 정의한다.
+> $e_i(x)=A_{i}x+b_i$ , loss function이 평균이 0이고 공분산이 $\Sigma$인 gaussian distribution을 따른다고 가정
+
+> 제곱 오차 함수: $E_i(x)=e_i^T(x)\Sigma^{-1}e_i(x)$.
+
+여기서 $\Sigma^{-1}=\Omega$이며 `Information matrix`라고 칭한다. 즉 공분산이 크면 데이터의 분포가 넓게 퍼져있으므로 `information`은 작고, 공분산이 작으면 데이터의 분포가 작으므로 `information`크다. 결국, 최적화 시에 $i$번째 포인트의 영향도를 가중치로 나타낸 것을 의미한다.
+
+따라서 global loss function은 다음과 같다.
+> Global loss function: $F(x)=\Sigma_i{e_i^T(x)\Sigma^{-1}e_i(x)}$.
+
+근사해를 찾기 위한 최적화 수식은 다음과 같다.
+> $x^*=argmin_{x}{F(x)}$
+
+> $x^*=argmin_{x}\Sigma_i{e_i^T(x)\Sigma^{-1}e_i(x)}$
+
+이러한 최소 제곱 문제는 한번의 연산을 통해 직접적으로 해를 구할 수 없고 `iterative`하게 해의 값을 조금씩 업데이트 해가며 수렴하는 지점을 찾아야 한다.
 
 ## Gradient descent method
 

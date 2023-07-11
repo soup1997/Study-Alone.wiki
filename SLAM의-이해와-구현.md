@@ -19,8 +19,7 @@ $Ax-b=0$의 근사해를 찾는 최소 자승 문제(`least-square`)로 변경�
 행렬 A의 행의 크기가 열의 크기보다 작은 경우를 의미, 미지수의 개수가 단서의 개수보다 많은 경우이며 무한히 많은 해가 존재하거나 이 시스템을 만족시키는 해가 존재하지 않을 수 있다.
 
 ## Homogeneous system ($Ax = 0$)
-영벡터가 아니면서 위의 수식을 만족시키를 벡터 $x$를 찾는 것이 목적이고 그러한 조건을 만족시키는 벡터 $x$를 행렬 $A$의 `null space`라 한다.\
-동차 시스템의 해를 찾는 방법에는 `SVD(Singular value Decompostion)`이 있다. 이는 `Eigenvalue`와 `Eigenvector`를 이용한다.
+영벡터가 아니면서 위의 수식을 만족시키를 벡터 $x$를 찾는 것이 목적이고 그러한 조건을 만족시키는 벡터 $x$를 행렬 $A$의 `null space`라 한다. 동차 시스템의 해를 찾는 방법에는 `SVD(Singular value Decompostion)`이 있다. 이는 `Eigenvalue`와 `Eigenvector`를 이용한다.
 
 ### Eigen Value, Eigen Vector
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/f118b33d-012f-4ef9-b77a-8bc84efb9e77)

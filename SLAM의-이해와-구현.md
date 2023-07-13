@@ -57,24 +57,63 @@ Over-determined 시스템은 단서의 개수가 미지수의 개수보다 많�
 따라서 이 시스템을 최소 제곱 문제로 변형하여 근사해를 찾는 문제로 만들기 위해서 각 포인트들의 실제 관측값과 예측 값 사이의 차이를 나타내는 기본 오차를 정의한다.
 > $e_i(x)=A_{i}x+b_i$ , loss function이 평균이 0이고 공분산이 $\Sigma$인 gaussian distribution을 따른다고 가정
 
-> 제곱 오차 함수: $E_i(x)=e_i^T(x)\Sigma^{-1}e_i(x)$.
+최종적으로 정의되는 제곱 오차함수는 다음과 같다.
+> $E_i(x)=e_i^T(x)\Sigma^{-1}e_i(x)$
 
 여기서 $\Sigma^{-1}=\Omega$이며 `Information matrix`라고 칭한다. 즉 공분산이 크면 데이터의 분포가 넓게 퍼져있으므로 `information`은 작고, 공분산이 작으면 데이터의 분포가 작으므로 `information`크다. 결국, 최적화 시에 $i$번째 포인트의 영향도를 가중치로 나타낸 것을 의미한다.
 
 따라서 global loss function은 다음과 같다.
-> Global loss function: $F(x)=\Sigma_i{e_i^T(x)\Sigma^{-1}e_i(x)}$.
+> $F(x)=\Sigma_i{(e_i^T(x)\Sigma^{-1}e_i(x))}$
 
 근사해를 찾기 위한 최적화 수식은 다음과 같다.
 > $x^*=argmin_{x}{F(x)}$
 
-> $x^*=argmin_{x}\Sigma_i{e_i^T(x)\Sigma^{-1}e_i(x)}$
+> $x^*=argmin_{x}\Sigma_i{(e_i^T(x)\Sigma^{-1}e_i(x))}$
 
 이러한 최소 제곱 문제는 한번의 연산을 통해 직접적으로 해를 구할 수 없고 `iterative`하게 해의 값을 조금씩 업데이트 해가며 수렴하는 지점을 찾아야 한다.
 
 ## Gradient descent method
+경사하강 방법은 전역 오차 함수 $F(x+\Delta x)$의 결과가 최소가 되도록 만드는 $\Delta x$를 찾기 위해 벡터 $x$에서의 1차 미분인 `Gradient`를 이용하는 방법이다.
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/47241922-31a1-4f8d-93d9-9911b8ab3685)
+
+위의 수식은 다음과 같이 정리할 수 있다.
+> $\nabla E_{i}(x)=2J_{i}^T(x) \Omega_i e_i(x)$
+
+이 기울기 값을 이용해 구하려는 최적해인 $\Delta x$를 정의하면 다음과 같다.
+> $\Delta x=\Sigma_i{\lambda\nabla_{i}(x)=\Sigma_i(2\lambda J_{i}^T(x) \Omega_i e_i(x))}$
+
+결국 스칼라 값인 `step size`라고 칭하는 $\lambda$는 일반적인 머신러닝에서 학습률(`learning rate`)와 동일한 의미를 지닌다.
+$x^*\leftarrow x + \lambda\frac{\partial F}{\partial x}=x+\Delta x$
 
 ## Gauss-Newton method
+가우스-뉴턴 방법은 전역 오차 함수 $F(x+\Delta x)$의 결과가 최소가 되도록 만드는 $\Delta x$를 찾기 위해 2차 미분인 곡률(Curvature)의 근삿값을 사용한다. 기본 오차 함수 $e_i(x+\Delta x)를 `taylor expansion`을 이용하여 수식유도를 하면 다음과 같다.
+> $e_i(x+\Delta x)\approx e_i(x)+J_i(x)\Delta x$
+
+$J_i(x)$오차 함수의 벡터 $x$에 대한 미분을 의미하는 자코비안 행렬이다.
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/20483835-4dab-4c2e-b840-5408ee426265)
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/91d8cf29-d449-4acd-804e-0cf287bcf724)
+
+이렇게 유도된 전역 오차 함수 $F(x+\Delta x)$에 대해 $\Delta x$로 미분해서 0이 되는 값을 찾으면 전역 오차 함수의 결과가 최소가 되도록 만드는 최적해를 찾을 수 있다.
+
+> $F(x+\Delta x)\approx c+2b^T\Delta x+\Delta x^TH\Delta x$
+
+> $\frac{\partial F(x+\Delta x)}{\partial\Delta x}\approx 2b+2H\Delta x$
+
+> $0 = 2b + 2H\Delta x$
+
+> $H\Delta x=-b$
+
+> $\Delta x = -H^{-1}b$
+
+가우스-뉴턴 방법은 곡률을 이용해 해를 찾기 때문에 걸리는 시간이 더 적다는 장점이 있지만 역행렬을 구할 때 수치적으로 불안정하고 해가 발산할 위험이 있다는 단점이 존재한다.
 
 ## Levenberg-Marquardt method
+경사하강법은 오차 함수의 기울기를 활용하는 방법이므로 해의 근처에 갈수록 기울기가 점점 완만해져 수렴 속도가 느려진다는 단점이 존재한다. 가우스-뉴턴 방법은 계산 중에 역행렬을 구하는데 이 행렬이 수치적으로 불안정하여 해가 발산할 수 있다는 단점이 존재한다. 따라서 두 방법의 단점을 보완하기 위해서 해로부터 먼 거리는 경사하강법의 비중을 높이고, 해로부터 가까운 거리는 가우스-뉴턴 방법의 비중을 높이는 방법이 르벤버그-마쿼트 방법이다.
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/b91123b4-cccc-4123-bedf-4fef931a3829)
+
+`Damping factor`인 $\mu$값이 0에 가까워지면 $H$항만 남게 되어 가우스-뉴턴방법이 되고, $\mu$값이 커지면 뒤의 항만 남게되어 경사하강법과 같아지게 된다.
 
 # Rotation Representation

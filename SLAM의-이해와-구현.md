@@ -149,9 +149,9 @@ int main(int argc, char** argv){
    double error = yi - exp(ae * xi * xi + be * xi + ce);
    Vector3d J;
  
-   J[0] = -xi * xi * exp(ae * xi * xi + be * xi + ce);
-   J[1] = -xi * exp(ae * xi * xi + be * xi + ce);
-   J[2] = -exp(ae * xi * xi + be * xi + ce);
+   J[0] = -xi * xi * exp(ae * xi * xi + be * xi + ce); // ae에 대한 편미분
+   J[1] = -xi * exp(ae * xi * xi + be * xi + ce); // be에 대한 편미분
+   J[2] = -exp(ae * xi * xi + be * xi + ce); // ce에 대한 편미분
 
    H += inv_simga * inv_sigma * J * J.transpose();
    b += -inv_simga * inv_sigma * error * J;

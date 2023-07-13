@@ -108,7 +108,72 @@ $J_i(x)$오차 함수의 벡터 $x$에 대한 미분을 의미하는 자코비�
 > $\Delta x = -H^{-1}b$
 
 가우스-뉴턴 방법은 곡률을 이용해 해를 찾기 때문에 걸리는 시간이 더 적다는 장점이 있지만 역행렬을 구할 때 수치적으로 불안정하고 해가 발산할 위험이 있다는 단점이 존재한다.
+```cpp
+#include <iostream>
+#include <Eigen/Core>
+#include <Eigen/Dense>
+#include <chrono>
+#include <vector>
+#include <opencv2/opencv.hpp>
 
+using namespace std;
+using namespace Eigen;
+
+int main(int argc, char** argv){
+ double ar = 1.0, br = 2.0, cr = 1.0; // real value(실제 해)
+ double ae = 2.0, be = -1.0, ce = -5.0 // init value(최적화를 통해 업데이트되는 변수)
+ 
+ double w_sigma = 1.0;
+ double inv_sigma = 1.0 / w_sigma;
+ cv::RNG rng;
+
+ vector<double> x_data, y_data;
+ for(int i = 0; i < N; i++){
+  double x = i / 100.0;
+  x_data.push_back(x); // 모델의 입력값
+  y_data.push_back(exp(ar * x * x + br * x + cr) + rng.gaussian(w_sigma * w_sigma)); // 모델의 출력값 계산 및 가우시안 노이즈 추가
+ }
+ 
+ int iterations = 100;
+ double cost = 0, last_cost = 0;
+
+ // least squre
+ chrono::stead_clock::time_point t1 = chrono::steady_clock::now();
+ for(int iter = 0; iter < iterations; iter++){
+  Matrix3d H = Matrix3d::Zero();
+  Vector3d b = Vector3d::Zero();
+  cost = 0;
+  
+  for(int i = 0; i < N; i++){
+   double xi = x_data[i], yi = y_data[i];
+   double error = yi - exp(ae * xi * xi + be * xi + ce);
+   Vector3d J;
+ 
+   J[0] = -xi * xi * exp(ae * xi * xi + be * xi + ce);
+   J[1] = -xi * exp(ae * xi * xi + be * xi + ce);
+   J[2] = -exp(ae * xi * xi + be * xi + ce);
+
+   H += inv_simga * inv_sigma * J * J.transpose();
+   b += -inv_simga * inv_sigma * error * J;
+   
+   cost += error * error;
+  }
+  
+  Vector3d dx = H.ldlt.solve(b);
+  
+  if (iter > 0 && cost >= lastCost){
+   cout << "cost:" << cost << ">= last cost:" << lastCost << ", break." << endl;
+   break;
+  }
+
+  ae += dx[0];
+  be += dx[1];
+  ce += dx[2];
+  
+  lastCost = cost;
+ }
+}
+```
 ## Levenberg-Marquardt method
 경사하강법은 오차 함수의 기울기를 활용하는 방법이므로 해의 근처에 갈수록 기울기가 점점 완만해져 수렴 속도가 느려진다는 단점이 존재한다. 가우스-뉴턴 방법은 계산 중에 역행렬을 구하는데 이 행렬이 수치적으로 불안정하여 해가 발산할 수 있다는 단점이 존재한다. 따라서 두 방법의 단점을 보완하기 위해서 해로부터 먼 거리는 경사하강법의 비중을 높이고, 해로부터 가까운 거리는 가우스-뉴턴 방법의 비중을 높이는 방법이 르벤버그-마쿼트 방법이다.
 

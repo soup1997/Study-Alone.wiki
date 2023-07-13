@@ -87,7 +87,7 @@ Over-determined 시스템은 단서의 개수가 미지수의 개수보다 많�
 $x^*\leftarrow x + \lambda\frac{\partial F}{\partial x}=x+\Delta x$
 
 ## Gauss-Newton method
-가우스-뉴턴 방법은 전역 오차 함수 $F(x+\Delta x)$의 결과가 최소가 되도록 만드는 $\Delta x$를 찾기 위해 2차 미분인 곡률(Curvature)의 근삿값을 사용한다. 기본 오차 함수 $e_i(x+\Delta x)를 `taylor expansion`을 이용하여 수식유도를 하면 다음과 같다.
+가우스-뉴턴 방법은 전역 오차 함수 $F(x+\Delta x)$의 결과가 최소가 되도록 만드는 $\Delta x$를 찾기 위해 2차 미분인 곡률(Curvature)의 근삿값을 사용한다. 기본 오차 함수 $e_i(x+\Delta x)$를 `taylor expansion`을 이용하여 수식유도를 하면 다음과 같다.
 > $e_i(x+\Delta x)\approx e_i(x)+J_i(x)\Delta x$
 
 $J_i(x)$오차 함수의 벡터 $x$에 대한 미분을 의미하는 자코비안 행렬이다.

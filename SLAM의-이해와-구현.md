@@ -122,12 +122,14 @@ using namespace Eigen;
 int main(int argc, char** argv){
  double ar = 1.0, br = 2.0, cr = 1.0; // real value(실제 해)
  double ae = 2.0, be = -1.0, ce = -5.0 // init value(최적화를 통해 업데이트되는 변수)
- 
+ int N = 100; // 데이터의 총 갯수
+
  double w_sigma = 1.0;
  double inv_sigma = 1.0 / w_sigma;
  cv::RNG rng;
 
  vector<double> x_data, y_data;
+
  for(int i = 0; i < N; i++){
   double x = i / 100.0;
   x_data.push_back(x); // 모델의 입력값
@@ -140,15 +142,16 @@ int main(int argc, char** argv){
  // least squre
  chrono::stead_clock::time_point t1 = chrono::steady_clock::now();
  for(int iter = 0; iter < iterations; iter++){
-  Matrix3d H = Matrix3d::Zero();
-  Vector3d b = Vector3d::Zero();
+  Matrix3d H = Matrix3d::Zero(); // 행렬 H(영행렬)
+  Vector3d b = Vector3d::Zero(); // 벡터 b(영벡터)
   cost = 0;
   
   for(int i = 0; i < N; i++){
    double xi = x_data[i], yi = y_data[i];
    double error = yi - exp(ae * xi * xi + be * xi + ce);
    Vector3d J;
- 
+   
+   // Jacobian calculation
    J[0] = -xi * xi * exp(ae * xi * xi + be * xi + ce); // ae에 대한 편미분
    J[1] = -xi * exp(ae * xi * xi + be * xi + ce); // be에 대한 편미분
    J[2] = -exp(ae * xi * xi + be * xi + ce); // ce에 대한 편미분
@@ -159,7 +162,7 @@ int main(int argc, char** argv){
    cost += error * error;
   }
   
-  Vector3d dx = H.ldlt.solve(b);
+  Vector3d dx = H.ldlt.solve(b); // cholesky decomposition
   
   if (iter > 0 && cost >= lastCost){
    cout << "cost:" << cost << ">= last cost:" << lastCost << ", break." << endl;
@@ -172,6 +175,9 @@ int main(int argc, char** argv){
   
   lastCost = cost;
  }
+ chorono::steady_cllock::time_point t2 = chrono::stead_clock::now();
+ chrono::duration<double> time_used = chrono::duration_cast<chrono::duration<double>>(t2-t1)
+ cout << "estimated abc :" << ae << be << ce << endl
 }
 ```
 ## Levenberg-Marquardt method

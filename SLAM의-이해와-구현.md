@@ -186,5 +186,3 @@ int main(int argc, char** argv){
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/b91123b4-cccc-4123-bedf-4fef931a3829)
 
 `Damping factor`인 $\mu$값이 0에 가까워지면 $H$항만 남게 되어 가우스-뉴턴방법이 되고, $\mu$값이 커지면 뒤의 항만 남게되어 경사하강법과 같아지게 된다.
-
-# Rotation Representation

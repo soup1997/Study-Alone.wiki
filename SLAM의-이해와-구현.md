@@ -186,3 +186,44 @@ int main(int argc, char** argv){
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/b91123b4-cccc-4123-bedf-4fef931a3829)
 
 `Damping factor`인 $\mu$값이 0에 가까워지면 $H$항만 남게 되어 가우스-뉴턴방법이 되고, $\mu$값이 커지면 뒤의 항만 남게되어 경사하강법과 같아지게 된다.
+
+# Parameters of Camera
+카메라의 파라미터는 world를 구성하고 있는 3차원 좌표가 어떻게 카메라의 2차원 픽셀로 변환되는지 수식적으로 이해하기 위해 필요한 값이다. 
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/b1c52852-066b-4152-89a5-992afc7f453e)
+
+소문자 $x$는 카메라의 영상 평면에 사영된 2차원 픽셀 좌표를 동차좌표계로 나타낸값이다. 대문자 $P$는 카메라 파라미터로 구성된 행렬로서 카메라 내부 파라미터와 외부 파라미터의 조합으로 구성되어 있다. 
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/452fbc88-3b0e-4077-ad8b-79863ce89c99)
+
+|Parameters|설명|
+|-----|---|
+|Extrinsic|world 좌표계에서 camera 좌표계로 변환하는데 필요한 파라미터|
+|Intrinsic|camera 좌표계에서 image 좌표계를 거쳐 sensor 좌표계로 변환하는데 필요한 파라미터, 카메라 distortion 파라미터 포함|
+
+## Extrinsic Parameters
+카메라의 외부 파라미터는 world 좌표계를 기준으로 상대적인 카메라의 자세를 나타내는 값이며 3자유도의 카메라 이동 파라미터와 3 자유도의 카메라 회전 파라미터를 가진다. 
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/ab0b15e1-0c60-40d7-a26c-c1decc440b06)
+
+위의 그림과 같이 world 좌표계 상에 점 $P$가 존재할 때 점 $P$의 좌표를 $X_p=[X_p, Y_p, Z_p]^T$라 정의하고 카메라 $O$의 중심좌표를 $X_o=[X_o, Y_o, Z_o]^T$라 가정했을때 camera 좌표계를 기준으로 점 $P$의 좌표를 표현하면 다음과 같다.
+
+> ${X_p}^k=R(X_p-X_o)$
+
+이는 점 $P$의 world 좌표에서 camera 중심좌표 $O$를 빼고 카메라의 회전 행렬 $R$을 곱하면 camera 좌표계에서 바라본 점 $P$의 좌표는 ${X_p}^k$로 나타낸다.
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/1a6a5634-f218-4de8-aa82-b2bea9630f6c)
+
+## Intrinsic Parameters
+카메라의 내부 파라미터는 3차원 점 $P$가 카메라 좌표계 $S_k$에서 영상 좌표계 $S_c$를 거쳐 센서 좌표계 $S_s$까지 도달하는데 필요한 변환 파라미터를 나타낸다.
+
+## 영상 좌표에서 실제 센서 좌표 변환
+영상 좌표에서 실제 센서 좌표 변환은 두 좌표계의 중심이 일치하지 않고 물체에 대한 상이 맺히는 실제 센서의 가로세로 축의 비율이 동일하지 않은 차이를 affine 변환을 활용하여 보정하는 과정을 의미한다. 
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/1ea49f70-3dd3-483a-abf7-0fa6896c5139)
+
+위의 그림과 같이 영상 좌표계 $S_c$의 중심은 2차원 영상 평면에 중앙에 위치해 있지만 실제 센서 좌표계 $S_s$의 중심은 2차우너 영상 평면의 좌상단에 위치해 있다. 이러한 차이를 affine 변환 행렬${H_c}^s$로 나타내어 행렬의 우상단에는 두 좌표계의 원점 사이의 거리 차이 $[x_H, y_H]^T$를 넣고 대각 성분에 가로세로 축의 비율 차이 $m$을 넣어 표현할 수 있다. 
+
+
+
+

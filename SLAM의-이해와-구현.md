@@ -234,7 +234,7 @@ int main(int argc, char** argv){
 앞에서 살펴본 좌표계 사이의 변환 과정은 렌즈의 왜곡 계수를 고려하고 있지 않다. 따라서 센서 좌표계에서 $S_s$에서 렌즈의 왜곡을 고려한 센서 좌표계 $S_a$를 추가적으로 고려하여 화소의 위치를 정확하게 계산할 수 있다.
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/cfd739d8-4d6b-4440-92f7-fdd9e1601565)
 
-이러한 왜곡 모델을 가질 경우 센서 좌표계 $S_s$의 점 $X^s=[x^s, y^s]$에 대해 $\delta x=[\delta x, \delta y]$을 더하는 형태로 구성이 된다. $]\delta x$는 센서 좌표계에서 좌표 값과 왜곡 파라미터를 입력으로 가지는 비선형 함수로서 왜곡 모델에 따라 다르게 정의된다.
+이러한 왜곡 모델을 가질 경우 센서 좌표계 $S_s$의 점 $X^s=[x^s, y^s]$에 대해 $\delta x=[\delta x, \delta y]$을 더하는 형태로 구성이 된다. $\delta x$는 센서 좌표계에서 좌표 값과 왜곡 파라미터를 입력으로 가지는 비선형 함수로서 왜곡 모델에 따라 다르게 정의된다.
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/4c68c7a5-579c-4ad9-ac6f-d94ae2273573)
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/c12d7676-6dd0-413d-8624-a543b7d79903)

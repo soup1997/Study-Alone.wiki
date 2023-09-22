@@ -217,21 +217,25 @@ vanishing point(소실점)같은 현상이 나타나는 이유는 `원근법`에
 # Parameters of Camera
 카메라의 파라미터는 world를 구성하고 있는 3차원 좌표가 어떻게 카메라의 2차원 픽셀로 변환되는지 수식적으로 이해하기 위해 필요한 값이다. 
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/b1c52852-066b-4152-89a5-992afc7f453e)
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/b1c52852-066b-4152-89a5-992afc7f453e) |![image](https://github.com/soup1997/Study-Alone/assets/86957779/452fbc88-3b0e-4077-ad8b-79863ce89c99)
+--- | --- | 
 
-소문자 $x$는 카메라의 영상 평면에 사영된 2차원 픽셀 좌표를 동차좌표계로 나타낸값이다. 대문자 $P$는 카메라 파라미터로 구성된 행렬로서 카메라 내부 파라미터와 외부 파라미터의 조합으로 구성되어 있다. 
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/8930e2e9-1a89-4134-8b89-f491f1fc80a3)
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/452fbc88-3b0e-4077-ad8b-79863ce89c99)
+
+$x$는[3X1] 카메라의 이미지 평면에 사영된 2차원 픽셀 좌표를 동차좌표계로 나타낸값이다.\
+$P$[3X4]는 카메라 파라미터로 구성된 행렬로서 카메라 내부 파라미터와 외부 파라미터의 조합으로 구성되어 있다.\
+결국 카메라 캘리브레이션 과정이란 $P$를 구하는 과정을 의미하는 것이다.
 
 |Parameters|설명|
 |-----|---|
-|Extrinsic|world 좌표계에서 camera 좌표계로 변환하는데 필요한 파라미터|
-|Intrinsic|camera 좌표계에서 image 좌표계를 거쳐 sensor 좌표계로 변환하는데 필요한 파라미터, 카메라 distortion 파라미터 포함|
+|Extrinsic|world 좌표계에서 camera 좌표계로 변환하는데 필요한 파라미터(from $S_O$ to $S_k$)|
+|Intrinsic|camera 좌표계에서 image 좌표계를 거쳐 sensor 좌표계로 변환하는데 필요한 파라미터, 카메라 distortion 파라미터 포함(from $S_k$ to $S_s$)|
 
 ## Extrinsic Parameters
-카메라의 외부 파라미터는 world 좌표계를 기준으로 상대적인 카메라의 자세를 나타내는 값이며 3자유도의 카메라 이동 파라미터와 3 자유도의 카메라 회전 파라미터를 가진다. 
+카메라의 외부 파라미터는 world 좌표계를 기준으로 상대적인 카메라의 자세를 나타내는 값이며 3자유도의 카메라 이동 파라미터와 3 자유도의 카메라 회전 파라미터를 가진다. 즉 유클리드공간에서의 변환 행렬을 구하는 것을 의미한다.
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/ab0b15e1-0c60-40d7-a26c-c1decc440b06)
+![KakaoTalk_20230922_184118143](https://github.com/soup1997/Study-Alone/assets/86957779/3c2d1857-8d2c-4ef1-8b7e-e6d188992de9)
 
 위의 그림과 같이 world 좌표계 상에 점 $P$가 존재할 때 점 $P$의 좌표를 $X_p=[X_p, Y_p, Z_p]^T$라 정의하고 카메라 $O$의 중심좌표를 $X_o=[X_o, Y_o, Z_o]^T$라 가정했을때 camera 좌표계를 기준으로 점 $P$의 좌표를 표현하면 다음과 같다.
 
@@ -241,31 +245,50 @@ vanishing point(소실점)같은 현상이 나타나는 이유는 `원근법`에
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/1a6a5634-f218-4de8-aa82-b2bea9630f6c)
 
-## Intrinsic Parameters
-카메라의 내부 파라미터는 3차원 점 $P$가 카메라 좌표계 $S_k$에서 영상 좌표계 $S_c$를 거쳐 센서 좌표계 $S_s$까지 도달하는데 필요한 변환 파라미터를 나타낸다.
+즉 $H$는 일반적인 유클리드 공간에서 `SE(3)` 변환 행렬을 의미하는 것이다.
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/22396885-2adc-409f-9622-f21deb299572)
+## Intrinsic Parameters
+카메라의 내부 파라미터는 3차원 점 $P$가 카메라 좌표계 $S_k$에서 영상 좌표계 $S_c$를 거쳐 센서 좌표계 $S_s$까지 도달하는데 필요한 변환 파라미터를 나타낸다. 각 단계별 순서는 다음과 같다.
+
+1. 원근 사영 변환
+2. 영상 좌표에서 실제 센서 좌표 변환
+3. 랜즈 왜곡 변환
+
+### 원근 사영 변환 (Perspective projection transformation)
+원근 사영 변환은 핀홀 카메라 모델에서 왜곡이 없는 렌즈를 가정하여 3차원 점 $P$가 2차원 이미지 픽셀 $\bar{P}$로 변환되는 과정을 의미한다.
+
+![KakaoTalk_20230922_184938429](https://github.com/soup1997/Study-Alone/assets/86957779/0472f38c-0f5f-4e01-ac75-11f3dba29093)
+
+위의 그림에서 $c$는 이미지 평면에서 렌즈 중심(optical center)까지의 거리인 초점 거리를 의미한다. 두 직각 삼각형의 비례식을 통해 이미지 상에서의 $x, y$좌표를 구하는 절차는 다음과 같다.
+
+![KakaoTalk_20230922_185246532](https://github.com/soup1997/Study-Alone/assets/86957779/759cc0d4-b061-4d97-9f07-45a0db845574) | ![KakaoTalk_20230922_185448951](https://github.com/soup1997/Study-Alone/assets/86957779/bb9c84c8-7a4d-4b55-821f-42a87b271c3b) 
+---| ---|
+
 
 ### 영상 좌표에서 실제 센서 좌표 변환
 영상 좌표에서 실제 센서 좌표 변환은 두 좌표계의 중심이 일치하지 않고 물체에 대한 상이 맺히는 실제 센서의 가로세로 축의 비율이 동일하지 않은 차이를 affine 변환을 활용하여 보정하는 과정을 의미한다. 
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/1ea49f70-3dd3-483a-abf7-0fa6896c5139)
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/1ea49f70-3dd3-483a-abf7-0fa6896c5139) | ![image](https://github.com/soup1997/Study-Alone/assets/86957779/3ebaef8a-f1a2-4eb4-8fa7-193e423ebf19)
+---| ---|
 
-위의 그림과 같이 영상 좌표계 $S_c$의 중심은 2차원 영상 평면에 중앙에 위치해 있지만 실제 센서 좌표계 $S_s$의 중심은 2차우너 영상 평면의 좌상단에 위치해 있다. 이러한 차이를 affine 변환 행렬 ${H_c}^s$로 나타내어 행렬의 우상단에는 두 좌표계의 원점 사이의 거리 차이 $[x_H, y_H]^T$를 넣고 대각 성분에 가로세로 축의 비율 차이 $m$을 넣어 표현할 수 있다. 
-
-여기에 추가적으로 카메라 외부 파라미터를 고려하여 world 좌표계에 있는 3차원 점 $X$에서 센서 좌표계에 있는 2차원 점 $X^s$로 변환하는 수식은 다음과 같다. 
-
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/3ebaef8a-f1a2-4eb4-8fa7-193e423ebf19)
+위의 그림과 같이 영상 좌표계 $S_c$의 중심은 2차원 영상 평면에 중앙에 위치해 있지만 실제 센서 좌표계 $S_s$의 중심은 2차원 영상 평면의 좌상단에 위치해 있다. 이러한 차이를 affine 변환 행렬 ${H_c}^s$로 나타내어 행렬의 우상단에는 두 좌표계의 원점 사이의 거리 차이 $[x_H, y_H]^T$를 넣고 대각 성분에 가로세로 축의 비율 차이 $m$을 넣어 표현할 수 있다. 
 
 ### 렌즈 왜곡 변환
 앞에서 살펴본 좌표계 사이의 변환 과정은 렌즈의 왜곡 계수를 고려하고 있지 않다. 따라서 센서 좌표계에서 $S_s$에서 렌즈의 왜곡을 고려한 센서 좌표계 $S_a$를 추가적으로 고려하여 화소의 위치를 정확하게 계산할 수 있다.
+
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/cfd739d8-4d6b-4440-92f7-fdd9e1601565)
 
-이러한 왜곡 모델을 가질 경우 센서 좌표계 $S_s$의 점 $X^s=[x^s, y^s]$에 대해 $\delta x=[\delta x, \delta y]$을 더하는 형태로 구성이 된다. $\delta x$는 센서 좌표계에서 좌표 값과 왜곡 파라미터를 입력으로 가지는 비선형 함수로서 왜곡 모델에 따라 다르게 정의된다.
+이러한 왜곡 모델을 가질 경우 센서 좌표계 $S_s$의 점 $X^s=[x^s, y^s]$에 대해 $\delta X=[\delta x, \delta y]$을 더하는 형태로 구성이 된다.\
+$\delta x$는 센서 좌표계에서 좌표 값과 왜곡 파라미터를 입력으로 가지는 비선형 함수로서 왜곡 모델에 따라 다르게 정의된다. 배럴 왜곡 모델의 $\delta X$는 다음과 같다.
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/4c68c7a5-579c-4ad9-ac6f-d94ae2273573)
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/c12d7676-6dd0-413d-8624-a543b7d79903)
+$\delta{x}=q_1 r^2 + q_2 r^4$
 
+$\delta{y}=q_1 r^2 + q_2 r^4$
 
-```cpp
-```
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/4c68c7a5-579c-4ad9-ac6f-d94ae2273573) | ![image](https://github.com/soup1997/Study-Alone/assets/86957779/c12d7676-6dd0-413d-8624-a543b7d79903)
+---| ---|
+
+결론적으로 최종적인 camera calibration matrix $P$는 다음과 과정을 통해 구해진다는 것이다.
+
+![KakaoTalk_20230922_190111844](https://github.com/soup1997/Study-Alone/assets/86957779/bfb53d01-008a-4fd3-b988-70ba2c3a4413)
+

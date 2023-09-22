@@ -1,7 +1,7 @@
 # Linear Algebra
 SLAM에서 접할 수 있는 선형대수 문제에는 크게 비동차 시스템(`Non-honomegenous`), 동차 시스템(`Homogeneous`)이 존재한다.
 
-## Non-homogeneous system (Ax = b)
+## Non-homogeneous system(Ax = b)
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/4a6700f6-27ee-4e67-a9f2-36126ca1fa2d)
 
@@ -18,7 +18,7 @@ $Ax-b=0$의 근사해를 찾는 최소 자승 문제(`least-square`)로 변경�
 3. underdetermined\
 행렬 A의 행의 크기가 열의 크기보다 작은 경우를 의미, 미지수의 개수가 단서의 개수보다 많은 경우이며 무한히 많은 해가 존재하거나 이 시스템을 만족시키는 해가 존재하지 않을 수 있다.
 
-## Homogeneous system (Ax = 0)
+## Homogeneous system(Ax = 0)
 영벡터가 아니면서 위의 수식을 만족시키를 벡터 $x$를 찾는 것이 목적이고 그러한 조건을 만족시키는 벡터 $x$를 행렬 $A$의 `null space`라 한다. 동차 시스템의 해를 찾는 방법에는 `SVD(Singular value Decompostion)`이 있다. 이는 `Eigenvalue`와 `Eigenvector`를 이용한다.
 
 ### Eigen Value, Eigen Vector
@@ -37,7 +37,7 @@ $Ax-b=0$의 근사해를 찾는 최소 자승 문제(`least-square`)로 변경�
 
 대각 행렬 $D$의 특이값들은 내림차순으로 정렬되어 행렬의 왼쪽 위부터 오른쪽 아래까지 배치되는데, 가장 작은 특이값에 해당하는 오른쪽 특이벡터를 찾으면 그것이 바로 선형시스템 $Ax=0$의 비자명해(`Non-trivial solution`)이 된다. 여기서 비자명해는 $||Ax||$를 최소화 시키는 단위벡터 $x$를 의미한다.
 
-## Skew-symmetric matrix (A.transpose() = -A)
+## Skew-symmetric matrix(A.transpose() = -A)
 반대칭 행렬은 어떤 행렬 $A$에 대하여 transpose 했을 때 자기 자신에 음수를 곱한 행렬이 나오는 행렬을 의미한다. 이러한 반대칭 행렬의 특성을 이용하는 예제가 대표적으로 두 벡터 사이의 외적(`Cross product`)을 반대칭 행렬과 벡터 사이의 곱셈으로 표현할 수 있다.
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/ae5d82c3-a88f-4c27-80b7-a20de4d42b7f)
@@ -254,7 +254,7 @@ $P$[3X4]는 카메라 파라미터로 구성된 행렬로서 카메라 내부 �
 2. 영상 좌표에서 실제 센서 좌표 변환
 3. 랜즈 왜곡 변환
 
-### 원근 사영 변환 (Perspective projection transformation)
+### 원근 사영 변환(Perspective projection transformation)
 원근 사영 변환은 핀홀 카메라 모델에서 왜곡이 없는 렌즈를 가정하여 3차원 점 $P$가 2차원 이미지 픽셀 $\bar{P}$로 변환되는 과정을 의미한다.
 
 ![KakaoTalk_20230922_184938429](https://github.com/soup1997/Study-Alone/assets/86957779/0472f38c-0f5f-4e01-ac75-11f3dba29093)
@@ -292,3 +292,4 @@ $\delta{y}=q_1 r^2 + q_2 r^4$
 
 ![KakaoTalk_20230922_190111844](https://github.com/soup1997/Study-Alone/assets/86957779/bfb53d01-008a-4fd3-b988-70ba2c3a4413)
 
+# Epipolar geometry(에피폴라 기하학)

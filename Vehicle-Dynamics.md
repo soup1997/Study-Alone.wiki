@@ -59,3 +59,4 @@ $\dot{\psi}=\frac{V}{R}=\frac{Vcos(\beta)}{l_f+l_r}(tan(\delta_f)-tan(\delta_r))
 
 결론적으로 $\beta,\delta_f,\delta_r$ 총 3개의 input을 통해 차량의 yaw rate를 구할 수 있다. 
 
+# Bicycle Model of Lateral Vehicle Dynamics

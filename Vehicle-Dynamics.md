@@ -54,9 +54,12 @@ lateral motion에서의 해석을 쉽게 하기 위해 사용되는 대표적인
 5. 위의 식을 합하면 다음과 같은 결과를 얻을 수 있다.\
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/3ee9eea6-16ba-4bdf-b3a8-6fba45bea522)
 
-6. 차량의 경로의 반지름 $R$은 낮은 속도로 인해 천천히 변한다고 가정할때 이에 따라 차량의 회전 변화율인 yaw rate는 차량의 각속도와 동일해야한다.\
-$\dot{\psi}=\frac{V}{R}=\frac{Vcos(\beta)}{l_f+l_r}(tan(\delta_f)-tan(\delta_r))$
+6. 차량의 경로의 반지름 $R$은 낮은 속도로 인해 천천히 변한다고 가정할때 이에 따라 차량의 회전 변화율인 yaw rate는 차량의 각속도와 동일해야한다.
+* $\dot{X} = Vcos(\psi+\beta)$
+* $\dot{Y} = Vsinb(\psi+\beta)$
+* $\dot{\psi}=\frac{V}{R}=\frac{Vcos(\beta)}{l_f+l_r}(tan(\delta_f)-tan(\delta_r))$
 
 결론적으로 $\beta,\delta_f,\delta_r$ 총 3개의 input을 통해 차량의 yaw rate를 구할 수 있다. 
-
+추가적으로 3번째 yaw rate에 관한 식을 변형하면 slip angle $\beta$를 얻을 수 있다.
+* $\beta=tan^-1(\frac{l_ftan(\delta_r)+l_rtan(\delta_f)}{l_f+l_r})$ 
 # Bicycle Model of Lateral Vehicle Dynamics

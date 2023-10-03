@@ -113,3 +113,5 @@ small angle approximation에 의해 $tan(\theta)=\theta$, $V_y=\dot{y}$로 가�
 위의 모든 식을 종합하면 다음과 같이 state space model 형태로 만들 수 있다.
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/d7a44a6a-ede7-40da-bd5f-8208c285a056)
+
+# Dynamicl Model in terms of Error w.r.t Road

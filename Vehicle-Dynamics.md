@@ -55,7 +55,7 @@ kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 �
 
 6. 차량의 경로의 반지름 $R$은 낮은 속도로 인해 천천히 변한다고 가정할때 이에 따라 차량의 회전 변화율인 yaw rate는 차량의 각속도와 동일해야한다.
 * $\dot{X} = Vcos(\psi+\beta)$
-* $\dot{Y} = Vsinb(\psi+\beta)$
+* $\dot{Y} = Vsin(\psi+\beta)$
 * $\dot{\psi}=\frac{V}{R}=\frac{Vcos(\beta)}{l_f+l_r}(tan(\delta_f)-tan(\delta_r))$
 
 결론적으로 $\beta,\delta_f,\delta_r$ 총 3개의 input을 통해 차량의 yaw rate를 구할 수 있다. 

@@ -21,8 +21,7 @@ earth-fixed와 body-fixed 좌표계의 관계는 3개의 rotation term과 1개�
 ---|---|
 
 # Kinematics of Lateral Vehcicle Motion
-kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 채 오직 차량의 linkage(구조)만을 가지고 해석하는 방법이다.따라서 단순히 기하학적 관계만이 해당 시스템을 대표하는 것으로 말할 수 있다.\
-lateral motion에서의 해석을 쉽게 하기 위해 사용되는 대표적인 model은 `bicycle model`이며 다음과 같은 특징을 가지고 있다.
+kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 채 오직 차량의 linkage(구조)만을 가지고 해석하는 방법이다.따라서 단순히 기하학적 관계만이 해당 시스템을 대표하는 것으로 말할 수 있다. lateral motion에서의 해석을 쉽게 하기 위해 사용되는 대표적인 model은 `bicycle model`이며 다음과 같은 특징을 가지고 있다.
 
 1. 좌/우측 전/후륜은 각각 point A, B에서의 하나의 바퀴로 표현된다.
 2. 전/후륜 모두 조향이 가능하다는 가정을 전제로 한다.
@@ -38,11 +37,11 @@ lateral motion에서의 해석을 쉽게 하기 위해 사용되는 대표적인
 
 위의 그림과 기하학적 관계를 이용하여 yaw rate를 구하는 방법은 다음과 같다.
 
-1. 삼각형 OCA에 사인 법칙을 적용한다.\
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/3fef549b-2e11-4378-b984-893225c941c4)
+1. 삼각형 OCA에 사인 법칙을 적용한다.
+* ![image](https://github.com/soup1997/Study-Alone/assets/86957779/3fef549b-2e11-4378-b984-893225c941c4)
 
-2. 삼각형 OCB에 사인 법칙을 적용한다.\
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/a88ed1f7-d9ba-4d18-bd70-b31abeefabbd)
+2. 삼각형 OCB에 사인 법칙을 적용한다.
+* ![image](https://github.com/soup1997/Study-Alone/assets/86957779/a88ed1f7-d9ba-4d18-bd70-b31abeefabbd)
 
 3. 각각 1번 2번식에 $\frac{l_f}{cos(\delta_f)}$ 항을 곱한다.
 
@@ -51,8 +50,8 @@ lateral motion에서의 해석을 쉽게 하기 위해 사용되는 대표적인
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/3b171349-c8fb-46ab-8186-1c2efc36da21) | ![image](https://github.com/soup1997/Study-Alone/assets/86957779/e0de1210-6c80-4f17-9c0d-4ab36d6c3619)
 ---|---|
 
-5. 위의 식을 합하면 다음과 같은 결과를 얻을 수 있다.\
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/3ee9eea6-16ba-4bdf-b3a8-6fba45bea522)
+5. 위의 식을 합하면 다음과 같은 결과를 얻을 수 있다.
+* ![image](https://github.com/soup1997/Study-Alone/assets/86957779/3ee9eea6-16ba-4bdf-b3a8-6fba45bea522)
 
 6. 차량의 경로의 반지름 $R$은 낮은 속도로 인해 천천히 변한다고 가정할때 이에 따라 차량의 회전 변화율인 yaw rate는 차량의 각속도와 동일해야한다.
 * $\dot{X} = Vcos(\psi+\beta)$
@@ -62,4 +61,51 @@ lateral motion에서의 해석을 쉽게 하기 위해 사용되는 대표적인
 결론적으로 $\beta,\delta_f,\delta_r$ 총 3개의 input을 통해 차량의 yaw rate를 구할 수 있다. 
 추가적으로 3번째 yaw rate에 관한 식을 변형하면 slip angle $\beta$를 얻을 수 있다.
 * $\beta=atan{\frac{l_ftan(\delta_r)+l_rtan(\delta_f)}{l_f+l_r}}$ 
+
 # Bicycle Model of Lateral Vehicle Dynamics
+높은 속도에서는 각 바퀴의 속도가 바퀴의 방향을 나타낼 수 없다. 이는 타이어의 cornering stifness를 고려해야 하기 때문이다. 이로 인해 geometry만을 이용하는 `kinematic model`이 아닌 외부의 힘까지 추가적으로 고려하는 `dynamic model`이 필요한 것이다. 
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/a00ed2de-e8b9-46ed-afd1-70ebe43a37f3)
+
+위의 그림은 차량의 bicycle model에서 2DOF(vehicle lateral position $y$, vehicle yaw angle $\psi$)만을 고려하여 모델링한다. 또한 C.G에서의 차량의 속도는 $V_x$로 표현한다.
+
+## Lateral Dynamics
+가장먼저 vehicle lateral dynamics에 관한 식은 다음과 같다. 이 모델에서는 도로의 bank angle에 의한 힘을 고려하지 않는다. 뉴턴에 제 2법칙에서 $y$축에서 motion에 따라 발생하는 힘은 다음과 같다.
+
+* $ma_y=F_{yf}+F_{yr}$ ,where $a_y=\frac{d^2y}{dt^2}_{inertial}$
+
+$a_y$는 $y$축 방향에서 C.G에서의 inertial acceleration값을 의미한다. $F_{yf},F_{yr}$은 각각 전륜과 후륜에 가해지는 횡방향 힘이다. 여기서 $a_y$는 두가지 term으로 분리할 수 있다.
+
+* $a_y=\ddot{y}+V_x\dot{\psi}$
+
+$a_y$는 y axis로 motion에 의해 생기는 acceleration, $V_x\dot{\psi}$는 centripetal acceleration(구심 가속도)이다.
+
+따라서 최종적으로 다음과 같이 정리 될 수 있다.
+
+* $m(\ddot{y}+V_x\dot{\psi})=F_{yf}+F_{yr}$
+
+## Yaw Dynamics
+z 축에 대한 모멘트 균형을 고려하면 다음과 같다. 
+* $I_z\ddot{\psi}=l_fF_{yf}-l_rF_{yr}$
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/75a5699f-6ed3-4122-b850-5d22a3bce923)
+
+작은 slip angle의 경우에서 타이어에 가해지는 횡방향 힘은 slip angle과 비례한다. 또한 `slip angle`은 타이어가 향해있는 방향과 속도 벡터 $V$의 방향사이의 차이 각도를 의미하게 된다. $\delta$가 전륜의 조향각을 의미할 때 전/후륜의 slip angle은 다음과 같이 구해진다.
+
+* $\alpha_f=\delta-\theta_{vf}$
+* $\alpha_r=\theta_{vr}$
+
+이에 따라 작은 slip angle의 경우에서 타이어에 가해지는 횡방향 힘은 slip angle과 비례한다고 하였으므로 전개되는 식은 다음과 같다. 계수 $2$는 bicycle model에서 전/후륜의 바퀴를 1개로 취급했으므로 $2$를 곱한다.
+
+* $F_{yf}=2C_{af}\alpha_f$
+* $F_{yr}=2C_{ar}\alpha_r$
+
+$C_{af},C_{ar}$은 각 타이어의 `cornering stifness`라고 칭하며 slip angle은 다음과 같이 구해진다.
+
+* $tan(\theta_{vf})=\frac{V_y+l_f\dot{\psi}}{V_x}$
+* $tan(\theta_{vr})=\frac{V_y-l_r\dot{\psi}}{V_x}$
+
+small angle approximation에 의해 $tan(\theta)=\theta$, $V_y=\dot{y}$로 가정하므로 다음과 같이 정리된다. 
+
+* $\theta_{vf}=\frac{V_y+l_f\dot{\psi}}{V_x}$
+* $\theta_{vr}=\frac{V_y-l_r\dot{\psi}}{V_x}$

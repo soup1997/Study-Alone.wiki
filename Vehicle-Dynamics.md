@@ -109,3 +109,7 @@ small angle approximation에 의해 $tan(\theta)=\theta$, $V_y=\dot{y}$로 가�
 
 * $\theta_{vf}=\frac{V_y+l_f\dot{\psi}}{V_x}$
 * $\theta_{vr}=\frac{V_y-l_r\dot{\psi}}{V_x}$
+
+위의 모든 식을 종합하면 다음과 같이 state space model 형태로 만들 수 있다.
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/d7a44a6a-ede7-40da-bd5f-8208c285a056)

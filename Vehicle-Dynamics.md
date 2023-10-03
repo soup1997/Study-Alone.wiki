@@ -61,5 +61,5 @@ lateral motion에서의 해석을 쉽게 하기 위해 사용되는 대표적인
 
 결론적으로 $\beta,\delta_f,\delta_r$ 총 3개의 input을 통해 차량의 yaw rate를 구할 수 있다. 
 추가적으로 3번째 yaw rate에 관한 식을 변형하면 slip angle $\beta$를 얻을 수 있다.
-* $\beta=tan^-1(\frac{l_ftan(\delta_r)+l_rtan(\delta_f)}{l_f+l_r})$ 
+* $\beta=atan(\frac{l_ftan(\delta_r)+l_rtan(\delta_f)}{l_f+l_r})$ 
 # Bicycle Model of Lateral Vehicle Dynamics

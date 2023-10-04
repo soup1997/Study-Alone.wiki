@@ -175,5 +175,26 @@ small angle assumptions에 의해 body slip angle은 다음과 같이 계산된�
 * $F_{yf}=C_{\alpha f}\alpha_f,\alpha_f=\delta-\theta_{vf}=\delta-\beta-\frac{l_f\gamma}{V_x}$
 * $F_{yr}=C_{\alpha r}\alpha_r, \alpha_r=-\theta_{vr}=-\beta+\frac{l_r\gamma}{V_x}$
 
+최종적으로 lateral dynamics에 따라 다음과 같이 정리할 수 있다.
+
+![Screenshot from 2023-10-04 16-41-27](https://github.com/soup1997/Study-Alone/assets/86957779/36fe0d0e-0e22-48a7-818a-639361bfa0e4)
 
 # From Body Fixed to Global Coordinates
+위에 기술한 모든 식의 경우 body fixed 좌표계에서 정의된 값들이다. global 좌표계에서 차량의 trajectory를 확인하기 위해서는 좌표 변환이 필요하다.
+
+![Screenshot from 2023-10-04 13-41-02](https://github.com/soup1997/Study-Alone/assets/86957779/d052500d-8ffc-4ef6-a106-3cf668b96a09)
+
+위의 그림에서 ($X_{des}, Y_{des}$)는 vehicle의 lateral axis를 따라 center line의 global 좌표를 의미한다.
+
+* $X=X_{des}-e_1sin(\psi)$
+* $Y=Y_{des}+e_1cos(\psi)$
+* $X_{des}=\int{Vcos(\psi_{des})dt}$
+* $Y_{des}=\int{Vsin(\psi_{des})dt}$
+* $\psi=e_2+\psi_{des}$
+
+위의 식에 따라 차량의 global coordinate은 다음과 같이 구해진다.
+
+![Screenshot from 2023-10-04 16-50-05](https://github.com/soup1997/Study-Alone/assets/86957779/ae1d0a25-b8e4-4846-b05a-758842d034f9)
+
+# Analysis of 2 DOF Handling Model
+

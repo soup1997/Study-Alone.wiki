@@ -112,6 +112,68 @@ small angle approximation에 의해 $tan(\theta)=\theta$, $V_y=\dot{y}$로 가�
 
 위의 모든 식을 종합하면 다음과 같이 state space model 형태로 만들 수 있다.
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/d7a44a6a-ede7-40da-bd5f-8208c285a056)
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/bca49e74-c61d-4428-9d0a-3172b91f1244)
 
 # Dynamicl Model in terms of Error w.r.t Road
+![Screenshot from 2023-10-04 13-41-02](https://github.com/soup1997/Study-Alone/assets/86957779/d052500d-8ffc-4ef6-a106-3cf668b96a09)
+
+에러값을 상태 변수로 설정하기 위해 automatic lane keeping을 위한 기본 상태변수는 다음과 같이 설정 된다.
+
+* $x=[y, \dot{y}, \psi, \dot{\psi}]$
+
+각각 body fixed 좌표계에서의 lateral position, lateral velocity, yaw, yaw rate값을 의미한다. 상태 방정식은 다음과 같이 선형 시불변 시스템(Linear Time Invariant System)이 된다.
+
+* $\dot{x}=Ax+B\delta$
+
+위의 그림에서 에러 변수를 설정해보자.
+
+1. $e_1$: distance of CG of the vehicle from the center line of the lane
+2. $e_2$: orientation error of the vehicle with respect to the road  
+
+constant longitudinal velocity를 $V_x$, constant radius $R$이라고 설정하고, $R$이 매우 큰 값을 가질 때 small angle approximation을 적용하여 요구되는 $\dot{\psi}$, 즉 yaw rate는 다음과 같다. 
+
+* $\dot{\psi}_{des}=\frac{V_x}{R}$
+* $\frac{V_{x}^2}{R}=V_x\dot{\psi}_{des}$
+
+위의 두식을 이용하여 에러 텀을 정의하면 다음과 같다.
+
+* $\ddot{e_1}=(\ddot{y}+V_x\dot{\psi})-\frac{V_{x}^2}{R}=\ddot{y}+V_x(\dot{\psi}-\dot{\psi}_{des})$
+* $e_2=\psi-\psi_{des}$
+
+위에서 lateral position error를 두번 미분한 텀을 적분하면 다음과 같이 정리된다.
+
+* $\dot{e_1}=\dot{y}+V_x(\psi-\psi_{des})$
+* if $V_x$ is not constant, $\dot{e_1}=\dot{y}+\int{V_xe_2dt}$
+
+위의 두 식을 lateral dynamics에 관한 식에 대입하여 state space model 형태로 정리하면 최종적으로 다음과 같은 형태를 띈다.
+![Screenshot from 2023-10-04 14-25-57](https://github.com/soup1997/Study-Alone/assets/86957779/3d3badd0-3911-4504-9533-e2d04ef31dcf)
+
+1. $x=[e_1, \dot{e_1}, e_2, \dot{e_2}]^T$
+2. $\dot{x}=Ax+B_1\delta+B_2\dot{\psi_{des}}+B_3sin(\phi)$
+
+![Screenshot from 2023-10-04 14-28-01](https://github.com/soup1997/Study-Alone/assets/86957779/d57999c1-5147-4871-b6e1-b5aa64d2be2b)
+
+# Dynamic Model in terms of Yaw Rate and Slip Angle
+![Screenshot from 2023-10-04 14-29-10](https://github.com/soup1997/Study-Alone/assets/86957779/956d2664-7657-460d-8447-29ae65ef6626)
+
+* Steering angle, $\delta$ 
+* Vehicle sideslip angle, $\beta$
+* Yaw rate of the vhicle body, $\gamma=\dot{\psi}$
+
+small angle assumptions에 의해 body slip angle은 다음과 같이 계산된다.
+
+* $\beta=\frac{\dot{y}}{V_x}=\frac{1}{V_x}=\frac{1}{V_x}(\dot{e_1}-e_2)$
+* $\frac{d\beta}{dt}=\frac{1}{dt}\frac{\dot{y}}{V_x}=\frac{\ddot{y}}{V_x}$
+
+위의 식을 lateral dynamics에 적용하면 다음과 같이 정리된다.
+
+* $mV_x(\frac{d\beta}{dt}+\dot{psi})=mV_x(\frac{d\beta}{dt}+\gamma)=F_{yf}+F_{yr}+F_{bank}$
+* $I_z\ddot{\psi}=I_z\dot{\gamma}=l_fF_{yf}-l_rF_{yr}$
+
+이때 tire에 가해지는 lateral force와 전/후륜의 slip angle은 다음과 같이 정의된다.
+
+* $F_{yf}=C_{\alpha f}\alpha_f,\alpha_f=\delta-\theta_{vf}=\delta-\beta-\frac{l_f\gamma}{V_x}$
+* $F_{yr}=C_{\alpha r}\alpha_r, \alpha_r=-\theta_{vr}=-\beta+\frac{l_r\gamma}{V_x}$
+
+
+# From Body Fixed to Global Coordinates

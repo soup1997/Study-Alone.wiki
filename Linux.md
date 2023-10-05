@@ -194,3 +194,6 @@ make 완료 후 `build/projectName` 파일이 생성된다. 해당 파일이 실
 cd ./build
 ./projectName
 ```
+
+# 포트/방화벽 확인 및 포트 열기
+[link](https://server-engineer.tistory.com/840)

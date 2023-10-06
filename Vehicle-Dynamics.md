@@ -167,7 +167,7 @@ small angle assumptions에 의해 body slip angle은 다음과 같이 계산된�
 
 위의 식을 lateral dynamics에 적용하면 다음과 같이 정리된다.
 
-* $mV_x(\frac{d\beta}{dt}+\dot{psi})=mV_x(\frac{d\beta}{dt}+\gamma)=F_{yf}+F_{yr}+F_{bank}$
+* $mV_x(\frac{d\beta}{dt}+\dot{\psi})=mV_x(\frac{d\beta}{dt}+\gamma)=F_{yf}+F_{yr}+F_{bank}$
 * $I_z\ddot{\psi}=I_z\dot{\gamma}=l_fF_{yf}-l_rF_{yr}$
 
 이때 tire에 가해지는 lateral force와 전/후륜의 slip angle은 다음과 같이 정의된다.

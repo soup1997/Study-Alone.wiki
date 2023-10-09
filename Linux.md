@@ -196,4 +196,21 @@ cd ./build
 ```
 
 # 포트/방화벽 확인 및 포트 열기
-[link](https://server-engineer.tistory.com/840)
+
+## 포트 상태 확인
+```bash
+netstat -nap |grep LISTEN 포트번호
+```
+- n: host명으로 표시 안함
+- a: 모든소켓 표시
+- p: 프로세스ID와 프로그램명 표시
+
+## 포트 열기
+외부에서 들어오는 inbound TCP/UDP 포트 12345의 연결을 받아들인다는 규칙을 1번 방화벽 규칙으로 추가
+
+```bash
+iptables -I INPUT 1 -p tcp --dport 12345 -j ACCEPT
+```
+```bash
+iptables -I INPUT 1 -p udp --dport 12345 -j ACCEPT
+```

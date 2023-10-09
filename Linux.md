@@ -199,7 +199,7 @@ cd ./build
 
 ## 포트 상태 확인
 ```bash
-netstat -nap |grep LISTEN 포트번호
+netstat -nap | grep LISTEN 포트번호
 ```
 - n: host명으로 표시 안함
 - a: 모든소켓 표시

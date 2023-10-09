@@ -209,8 +209,8 @@ netstat -nap | grep LISTEN 포트번호
 외부에서 들어오는 inbound TCP/UDP 포트 12345의 연결을 받아들인다는 규칙을 1번 방화벽 규칙으로 추가
 
 ```bash
-# iptables -I INPUT 1 -p tcp --dport 12345 -j ACCEPT
+iptables -I INPUT 1 -p tcp --dport 12345 -j ACCEPT
 ```
 ```bash
-# iptables -I INPUT 1 -p udp --dport 12345 -j ACCEPT
+iptables -I INPUT 1 -p udp --dport 12345 -j ACCEPT
 ```

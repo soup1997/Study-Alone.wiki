@@ -241,7 +241,7 @@ slip angle이 매우 작을 때 lateral tire force로 표현되는 1차 방정�
 
 따라서 steady state steering angle은 최종적으로 다음과 같다.
 
-* $\delta = \frac{L}{R}+\alpha_f-\alpha_r=frac{L}{R}+(\frac{m_f}{2C_{af}}-\frac{m_r}{2C_{ar}})\frac{V_x^2}{R}$
+* $\delta = \frac{L}{R}+\alpha_f-\alpha_r=\frac{L}{R}+(\frac{m_f}{2C_{af}}-\frac{m_r}{2C_{ar}})\frac{V_x^2}{R}$
 * $\delta = \frac{L}{R}+K_va_y$
 
 이 때의 $K_v$를 `understeer gradient`라고 칭한다. 

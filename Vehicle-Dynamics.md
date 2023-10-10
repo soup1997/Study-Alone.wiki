@@ -198,3 +198,72 @@ small angle assumptions에 의해 body slip angle은 다음과 같이 계산된�
 
 # Analysis of 2 DOF Handling Model
 
+## Steady state response (정상상태 응답, 시스템이 궁극적으로 지향하는 정상적인 상태)
+* constant steering input
+
+steady state condition을 나타내며, 차량이 고정된 속도와 조향각으로 주행했을 때, radius of turn($R$)이 constant인 상태를 의미한다. 이는 차량의 handling 동작에 대한 특성을 확인하기위해 일반적으로 사용되는 방법이다.
+
+## Stability soltuion
+* no steering input
+
+어떠한 조향각도 입력되지 않았을 때 straight running condition을 나타낸다. 특히, input이 존재하지 않기 때문에 정상상태 응답에 도달하기 까지 발생하는 과도응답(transient response)는 작은 외란에도 영향을 받게 된다. 
+
+## Frequency response
+* sinusoidal steering input
+
+정현파의 조향각을 입력으로 넣었을 때 차량의 dynamic response를 확인할 수 있다. 간접적으로 frequency renponse는 어떠한 조향각 입력에도 차량의 전체적인 reponse를 나타낼 수 있다.
+
+## Understanding Steady State Cornering
+steady state steering angle을 위한 curve of raidus $R$은 어떻게 될까? 이는 다음과 같이 정의된다.
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/b613a34c-084c-4923-a952-8e3355c9c59d)
+
+* $\delta-\alpha_f + \alpha_r = \frac{L}{R}$
+* $\delta = \frac{L}{R}+\alpha_f-\alpha_r$
+
+이때 $\alpha_f, \alpha_r$은 각 전/후륜의 slip angle이다. 
+
+* $F_{yf}+F_{yr}=m\frac{V_x^2}{R}=ma_y$
+* $F_{yf}l_f-F_{yr}l_r=0$
+
+위의 두 식에 따라 전/후륜이 횡방향으로 받은 lateral tire force는 다음과 같이 정리된다.
+
+* $F_{yr}=m\frac{l_f}{l_f+l_r}\frac{V_x^2}{R}=m_r\frac{V_x^2}{R}$
+* $F_{yf}=m\frac{l_r}{l_f+l_r}\frac{V_x^2}{R}=m_f\frac{V_x^2}{R}$
+
+$m_f, m_r$은 각 바퀴에 가해지는 vehicle mass의 비율이다.
+
+## Cornering stiffness
+slip angle이 매우 작을 때 lateral tire force로 표현되는 1차 방정식으로 가정한다.
+
+* $\alpha_f=\frac{F_{yf}}{2C_{af}}=\frac{m_f}{2C_{af}}\frac{V_x^2}{R}$
+* $\alpha_r=\frac{F_{yr}}{2C_{ar}}=\frac{m_r}{2C_{ar}}\frac{V_x^2}{R}$
+
+따라서 steady state steering angle은 최종적으로 다음과 같다.
+
+* $\delta = \frac{L}{R}+\alpha_f-\alpha_r=frac{L}{R}+(\frac{m_f}{2C_{af}}-\frac{m_r}{2C_{ar}})\frac{V_x^2}{R}$
+* $\delta = \frac{L}{R}+K_va_y$
+
+이 때의 $K_v$를 `understeer gradient`라고 칭한다. 
+
+결론적으로 steady state steering angle은 vehicle velocity와 road curvature가 circular road에서의 조향각과의 관계식을 나타내는 것이다. 특히나 `understeer gradient`의 경우 neutral steer를 위한 조향각의 magnitude와 direction을 결정한다.
+
+## Neutral steer
+* $K_v=0, \alpha_f=\alpha_r$
+
+전/후륜의 slip angle이 같아 $K_v=0$이 되는 상황이다. 이 상황의 경우 constant radius turn을 시행할 때, vehicle velocity가 변화함에 따라 steering angle에 대한 변화가 존재하지 않는다. 즉, curve radius와 wheel base에만 영향을 받는 것이다.
+
+## Understeer
+* $K_v>0, \alpha_f>\alpha_r$
+
+전륜의 slip angle이 후륜의 slip angle 보다 커 $K_v>0$이 되는 상황이다. 이 상황의 경우 constant radius turn을 시행할 때, vehicle velocity가 변화함에 따라 $K_v$의 비례하여 steering angle이 증가하는 현상이다. 대부분의 사람이 속도가 증가함에 따라 조향각이 증가하는 것이 합리적이라 생각하므로 대부분의 차량은 understeer 특성을 띄도록 설계된다. 
+
+## Oversteer
+* $K_v<0, \alpha_f<\alpha_r$
+전륜의 slip angle이 후륜의 slip angle 보다 작아 $K_v<0$이 되는 상황이다. 이 상황의 경우 constant radius turn을 시행할 때, vehicle velocity가 변화함에 따라 $K_v$의 비례하여 steering angle이 감소하는 현상이다. 주로 경주용 차량들이 oversteer 특성을 띄도록 설계된다. 
+
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/1aab48aa-372a-4335-b0b0-a14774391b4b)
+
+위의 그래프에서 `critical speed`는 oversteer 특성을 띄는 차량이 속도가 증가할 수록 오히려 반대 방향으로 조향을 주기 직전의 속도이다.
+
+* $V_{crit}=\sqrt{\frac{L}{-K_v}}=\sqrt{\frac{2L^2C_{af}C_{ar}}{m(l_fC_{af}-l_rC_{ar})}}$

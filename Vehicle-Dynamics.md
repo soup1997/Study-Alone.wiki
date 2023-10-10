@@ -114,7 +114,7 @@ small angle approximation에 의해 $tan(\theta)=\theta$, $V_y=\dot{y}$로 가�
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/bca49e74-c61d-4428-9d0a-3172b91f1244)
 
-# Dynamicl Model in terms of Error w.r.t Road
+## Dynamicl Model in terms of Error w.r.t Road
 ![Screenshot from 2023-10-04 13-41-02](https://github.com/soup1997/Study-Alone/assets/86957779/d052500d-8ffc-4ef6-a106-3cf668b96a09)
 
 에러값을 상태 변수로 설정하기 위해 automatic lane keeping을 위한 기본 상태변수는 다음과 같이 설정 된다.
@@ -153,7 +153,7 @@ constant longitudinal velocity를 $V_x$, constant radius $R$이라고 설정하�
 
 ![Screenshot from 2023-10-04 14-28-01](https://github.com/soup1997/Study-Alone/assets/86957779/d57999c1-5147-4871-b6e1-b5aa64d2be2b)
 
-# Dynamic Model in terms of Yaw Rate and Slip Angle
+## Dynamic Model in terms of Yaw Rate and Slip Angle
 ![Screenshot from 2023-10-04 14-29-10](https://github.com/soup1997/Study-Alone/assets/86957779/956d2664-7657-460d-8447-29ae65ef6626)
 
 * Steering angle, $\delta$ 

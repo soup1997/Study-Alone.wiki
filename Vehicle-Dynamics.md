@@ -233,7 +233,7 @@ steady state steering angle을 위한 curve of raidus $R$은 어떻게 될까? �
 
 $m_f, m_r$은 각 바퀴에 가해지는 vehicle mass의 비율이다.
 
-## Cornering stiffness
+### Cornering stiffness
 slip angle이 매우 작을 때 lateral tire force로 표현되는 1차 방정식으로 가정한다.
 
 * $\alpha_f=\frac{F_{yf}}{2C_{af}}=\frac{m_f}{2C_{af}}\frac{V_x^2}{R}$
@@ -248,17 +248,17 @@ slip angle이 매우 작을 때 lateral tire force로 표현되는 1차 방정�
 
 결론적으로 steady state steering angle은 vehicle velocity와 road curvature가 circular road에서의 조향각과의 관계식을 나타내는 것이다. 특히나 `understeer gradient`의 경우 neutral steer를 위한 조향각의 magnitude와 direction을 결정한다.
 
-## Neutral steer
+### Neutral steer
 * $K_v=0, \alpha_f=\alpha_r$
 
 전/후륜의 slip angle이 같아 $K_v=0$이 되는 상황이다. 이 상황의 경우 constant radius turn을 시행할 때, vehicle velocity가 변화함에 따라 steering angle에 대한 변화가 존재하지 않는다. 즉, curve radius와 wheel base에만 영향을 받는 것이다.
 
-## Understeer
+### Understeer
 * $K_v>0, \alpha_f>\alpha_r$
 
 전륜의 slip angle이 후륜의 slip angle 보다 커 $K_v>0$이 되는 상황이다. 이 상황의 경우 constant radius turn을 시행할 때, vehicle velocity가 변화함에 따라 $K_v$의 비례하여 steering angle이 증가하는 현상이다. 대부분의 사람이 속도가 증가함에 따라 조향각이 증가하는 것이 합리적이라 생각하므로 대부분의 차량은 understeer 특성을 띄도록 설계된다. 
 
-## Oversteer
+### Oversteer
 * $K_v<0, \alpha_f<\alpha_r$
 전륜의 slip angle이 후륜의 slip angle 보다 작아 $K_v<0$이 되는 상황이다. 이 상황의 경우 constant radius turn을 시행할 때, vehicle velocity가 변화함에 따라 $K_v$의 비례하여 steering angle이 감소하는 현상이다. 주로 경주용 차량들이 oversteer 특성을 띄도록 설계된다. 
 

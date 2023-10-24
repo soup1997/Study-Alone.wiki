@@ -62,6 +62,8 @@ kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 �
 추가적으로 3번째 yaw rate에 관한 식을 변형하면 slip angle $\beta$를 얻을 수 있다.
 * $\beta=atan{\frac{l_ftan(\delta_r)+l_rtan(\delta_f)}{l_f+l_r}}$ 
 
+![image](https://github.com/soup1997/Study-Alone/assets/86957779/b4aeb4ae-d744-4db2-988d-ee8e6dada22b)
+
 # Bicycle Model of Lateral Vehicle Dynamics
 높은 속도에서는 각 바퀴의 속도가 바퀴의 방향을 나타낼 수 없다. 이로 인해 geometry만을 이용하는 `kinematic model`이 아닌 바퀴에 가해지는 횡방향 힘인 lateral tire forces를 추가적으로 고려하는 `dynamic model`이 필요한 것이다. 
 
@@ -112,8 +114,6 @@ small angle approximation에 의해 $tan(\theta)=\theta$, $V_y=\dot{y}$로 가�
 
 위의 모든 식을 종합하면 다음과 같이 state space model 형태로 만들 수 있다.
 
-![image](https://github.com/soup1997/Study-Alone/assets/86957779/bca49e74-c61d-4428-9d0a-3172b91f1244)
-
 ## Dynamicl Model in terms of Error w.r.t Road
 ![Screenshot from 2023-10-04 13-41-02](https://github.com/soup1997/Study-Alone/assets/86957779/d052500d-8ffc-4ef6-a106-3cf668b96a09)
 
@@ -130,7 +130,7 @@ small angle approximation에 의해 $tan(\theta)=\theta$, $V_y=\dot{y}$로 가�
 1. $e_1$: distance of CG of the vehicle from the center line of the lane
 2. $e_2$: orientation error of the vehicle with respect to the road  
 
-constant longitudinal velocity를 $V_x$, constant radius $R$이라고 설정하고, $R$이 매우 큰 값을 가질 때 small angle approximation을 적용하여 요구되는 $\dot{\psi}$, 즉 yaw rate는 다음과 같다. 
+constant longitudinal velocity를 $V_x$, constant radius $R$이라고 설정하고, $R$이 매우 큰 값을 가질 때 small angle approximation($tan(\theta)=\theta$)을 적용하여 요구되는 $\dot{\psi}$, 즉 yaw rate는 다음과 같다. 
 
 * $\dot{\psi}_{des}=\frac{V_x}{R}$
 * $\frac{V_{x}^2}{R}=V_x\dot{\psi}_{des}$
@@ -158,7 +158,7 @@ constant longitudinal velocity를 $V_x$, constant radius $R$이라고 설정하�
 
 * Steering angle, $\delta$ 
 * Vehicle sideslip angle, $\beta$
-* Yaw rate of the vhicle body, $\gamma=\dot{\psi}$
+* Yaw rate of the vehicle body, $\gamma=\dot{\psi}$
 
 small angle assumptions에 의해 body slip angle은 다음과 같이 계산된다.
 

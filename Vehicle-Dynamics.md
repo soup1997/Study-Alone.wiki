@@ -15,7 +15,7 @@
 
 ## Coordinate Transformation
 earth-fixed와 body-fixed 좌표계의 관계는 3개의 rotation term과 1개의 translation term으로 구성되어 있다.\
-일반적으로 rotation term의 경우 Z(yaw), Y(pitch), X(roll) 축의 회전순서를 고려한다.
+일반적으로 rotation term의 경우 X(roll), Y(pitch), Z(yaw) 축의 회전순서를 고려한다.
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/161fa9e7-6642-4cb8-bfb6-b76282e200d8)|![image](https://github.com/soup1997/Study-Alone/assets/86957779/c6507581-2ee7-436a-b077-46fba64df5b8)
 ---|---|
@@ -43,7 +43,7 @@ kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 �
 2. 삼각형 OCB에 사인 법칙을 적용한다.
 * ![image](https://github.com/soup1997/Study-Alone/assets/86957779/a88ed1f7-d9ba-4d18-bd70-b31abeefabbd)
 
-3. 각각 1번 2번식에 $\frac{l_f}{cos(\delta_f)}, ₩frac{l_r}{cos(₩delta_r)}$ 항을 곱한다.
+3. 각각 1번 2번식에 $\frac{l_f}{cos(\delta_f)}, \frac{l_r}{cos(\delta_r)}$ 항을 곱한다.
 
 4. 최종적으로 전개되는 식은 다음과 같다.
 
@@ -58,7 +58,7 @@ kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 �
 * $\dot{Y} = Vsin(\psi+\beta)$
 * $\dot{\psi}=\frac{V}{R}=\frac{Vcos(\beta)}{l_f+l_r}(tan(\delta_f)-tan(\delta_r))$
 
-결론적으로 $V,\delta_f,\delta_r$ 총 3개의 input을 통해 차량의 yaw rate를 구할 수 있다. 
+결론적으로 $V,\delta_f,\delta_r$ 총 3개의 제어가 가능한 input을 통해 차량의 yaw rate를 구할 수 있다. 
 추가적으로 3번째 yaw rate에 관한 식을 변형하면 slip angle $\beta$를 얻을 수 있다.
 * $\beta=atan{\frac{l_ftan(\delta_r)+l_rtan(\delta_f)}{l_f+l_r}}$ 
 

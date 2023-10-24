@@ -43,7 +43,7 @@ kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 �
 2. 삼각형 OCB에 사인 법칙을 적용한다.
 * ![image](https://github.com/soup1997/Study-Alone/assets/86957779/a88ed1f7-d9ba-4d18-bd70-b31abeefabbd)
 
-3. 각각 1번 2번식에 $\frac{l_f}{cos(\delta_f)}, \frac{l_r}{cos(\delta_r)}$ 항을 곱한다.
+3. 각각 1번 2번식에 $\frac{l_f}{cos(\delta_f)}, \frac{l_r}{cos(\delta_r)}$ 항을 양쪽에 곱한다.
 
 4. 최종적으로 전개되는 식은 다음과 같다.
 
@@ -63,7 +63,7 @@ kinematic model이란 motion의 영향을 주는 force를 고려하지 않은 �
 * $\beta=atan{\frac{l_ftan(\delta_r)+l_rtan(\delta_f)}{l_f+l_r}}$ 
 
 # Bicycle Model of Lateral Vehicle Dynamics
-높은 속도에서는 각 바퀴의 속도가 바퀴의 방향을 나타낼 수 없다. 이는 타이어의 cornering stifness를 고려해야 하기 때문이다. 이로 인해 geometry만을 이용하는 `kinematic model`이 아닌 외부의 힘까지 추가적으로 고려하는 `dynamic model`이 필요한 것이다. 
+높은 속도에서는 각 바퀴의 속도가 바퀴의 방향을 나타낼 수 없다. 이로 인해 geometry만을 이용하는 `kinematic model`이 아닌 바퀴에 가해지는 횡방향 힘인 lateral tire forces를 추가적으로 고려하는 `dynamic model`이 필요한 것이다. 
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/a00ed2de-e8b9-46ed-afd1-70ebe43a37f3)
 
@@ -93,7 +93,7 @@ z 축에 대한 모멘트 균형을 고려하면 다음과 같다.
 작은 slip angle의 경우에서 타이어에 가해지는 횡방향 힘은 slip angle과 비례한다. 또한 `slip angle`은 타이어가 향해있는 방향과 속도 벡터 $V$의 방향사이의 차이 각도를 의미하게 된다. $\delta$가 전륜의 조향각을 의미할 때 전/후륜의 slip angle은 다음과 같이 구해진다.
 
 * $\alpha_f=\delta-\theta_{vf}$
-* $\alpha_r=\theta_{vr}$
+* $\alpha_r=-\theta_{vr}$
 
 이에 따라 작은 slip angle의 경우에서 타이어에 가해지는 횡방향 힘은 slip angle과 비례한다고 하였으므로 전개되는 식은 다음과 같다. 계수 $2$는 bicycle model에서 전/후륜의 바퀴를 1개로 취급했으므로 $2$를 곱한다.
 

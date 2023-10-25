@@ -211,9 +211,7 @@ steady state condition을 나타내며, 차량이 고정된 속도와 조향각�
 ## Frequency response
 * sinusoidal steering input
 
-Three solution types are interconnected. steady response is the limiting the value of frequency reponse as frequency is reduced to zero. the expressions defining overall hadling behavior(understeer, oversteer)
-
-정현파의 조향각을 입력으로 넣었을 때 차량의 dynamic response를 확인할 수 있다. 간접적으로 frequency renponse는 어떠한 조향각 입력에도 차량의 전체적인 reponse를 나타낼 수 있다.
+정현파의 조향각을 입력으로 넣었을 때 차량의 dynamic response를 확인할 수 있다. 간접적으로 frequency renponse는 어떠한 조향각 입력에도 차량의 전체적인 reponse를 나타낼 수 있다. Three solution types are interconnected. steady response is the limiting the value of frequency reponse as frequency is reduced to zero. the expressions defining overall hadling behavior(understeer, oversteer)
 
 ## Understanding Steady State Cornering
 steady state steering angle을 위한 curve of raidus $R$은 어떻게 될까? 이는 다음과 같이 정의된다.

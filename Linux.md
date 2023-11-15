@@ -214,3 +214,6 @@ iptables -I INPUT 1 -p tcp --dport 12345 -j ACCEPT
 ```bash
 iptables -I INPUT 1 -p udp --dport 12345 -j ACCEPT
 ```
+
+# Ubuntu Server 20.04 LTS netplan, interfaces 고정 IP 설정
+[IP 고정](https://velog.io/@3436rngus/Ubuntu-Server-20.04-LTS-netplan-interfaces-%EA%B3%A0%EC%A0%95-IP-%EC%84%A4%EC%A0%95)

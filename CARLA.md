@@ -33,6 +33,7 @@ cy: 1.831104000000e+02
 
 image_width: 1203.7746\
 image_height: 366.2208
+fov: 80 degree
 
 ## 2. Transformation between IMU and Camera
 ## 3. Sensor's Rate (10 Hz, 100Hz each)

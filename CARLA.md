@@ -29,7 +29,10 @@ P2: 7.070912000000e+02 0.000000000000e+00 6.018873000000e+02 4.688783000000e+01 
 
 fx,fy : 7.070912000000e+02\
 cx: 6.018873000000e+02\
-cy: 1.831104000000e+02
+cy: 1.831104000000e+02\
+
+image_width: 1203.7746 
+image_height: 
 
 ## 2. Transformation between IMU and Camera
 ## 3. Sensor's Rate (10 Hz, 100Hz each)

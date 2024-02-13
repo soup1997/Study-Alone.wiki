@@ -1,7 +1,7 @@
 # CARLA
 설정해야 하는것
 
-1. Camera Intrinsic matrix
+## 1. Camera Intrinsic matrix
 
 ![Screenshot from 2024-02-13 19-39-46](https://github.com/soup1997/Study-Alone/assets/86957779/83444bd5-040c-485e-9f84-1cd69e2d1e13)
 
@@ -31,7 +31,7 @@ fx,fy : 7.070912000000e+02
 cx: 6.018873000000e+02
 cy: 1.831104000000e+02
 
-2. Transformation between IMU and Camera
-3. Sensor's Rate (10 Hz, 100Hz each)
-4. Ground Truth value (10 Hz)
-5. IMU Bias value
+## 2. Transformation between IMU and Camera
+## 3. Sensor's Rate (10 Hz, 100Hz each)
+## 4. Ground Truth value (10 Hz)
+## 5. IMU Bias value

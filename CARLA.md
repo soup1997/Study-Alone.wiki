@@ -7,6 +7,9 @@
 4. Ground Truth value (10 Hz)
 5. IMU Bias value
 
+![Screenshot from 2024-02-13 19-39-46](https://github.com/soup1997/Study-Alone/assets/86957779/83444bd5-040c-485e-9f84-1cd69e2d1e13)
+
+
 ```python
 # Build the K projection matrix:
 # K = [[Fx,  0, image_w/2],

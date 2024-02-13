@@ -1,4 +1,11 @@
 # CARLA
+설정해야 하는것
+
+1. Camera Intrinsic matrix
+2. Transformation between IMU and Camera
+3. Sensor's Rate(10 Hz, 100Hz each)
+4. Ground Truth value(10 Hz)
+5. IMU Bias value
 
 ```python
 # Build the K projection matrix:

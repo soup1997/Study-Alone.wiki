@@ -2,10 +2,6 @@
 설정해야 하는것
 
 1. Camera Intrinsic matrix
-2. Transformation between IMU and Camera
-3. Sensor's Rate (10 Hz, 100Hz each)
-4. Ground Truth value (10 Hz)
-5. IMU Bias value
 
 ![Screenshot from 2024-02-13 19-39-46](https://github.com/soup1997/Study-Alone/assets/86957779/83444bd5-040c-485e-9f84-1cd69e2d1e13)
 
@@ -26,3 +22,8 @@ self.K[0, 0] = self.K[1, 1] = self.focal
 self.K[0, 2] = self.image_w / 2.0
 self.K[1, 2] = self.image_h / 2.0
 ```
+
+2. Transformation between IMU and Camera
+3. Sensor's Rate (10 Hz, 100Hz each)
+4. Ground Truth value (10 Hz)
+5. IMU Bias value

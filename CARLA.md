@@ -31,7 +31,7 @@ fx,fy : 7.070912000000e+02\
 cx: 6.018873000000e+02\
 cy: 1.831104000000e+02
 
-image_width: 1203.7746 
+image_width: 1203.7746\
 image_height: 366.2208
 
 ## 2. Transformation between IMU and Camera

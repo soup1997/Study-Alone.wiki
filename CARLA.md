@@ -38,4 +38,3 @@ fov: 80 degree
 ## 2. Transformation between IMU and Camera
 ## 3. Sensor's Rate (10 Hz, 100Hz each)
 ## 4. Ground Truth value (10 Hz)
-## 5. IMU Bias value

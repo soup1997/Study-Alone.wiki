@@ -47,7 +47,7 @@ fov: 80 degree
                 {
                     "type": "sensor.camera.rgb",
                     "id": "rgb_front",
-                    "spawn_point": {"x": 1.1439709, "y": -0.2464092, "z": 0.7260961, "roll": 0.0, "pitch": 0.0, "yaw": 0.0},
+                    "spawn_point": {"x": 1.1439709, "y": -0.2464092, "z": 1.7260961, "roll": 0.0, "pitch": 0.0, "yaw": 0.0},
                     "image_size_x": 1200,
                     "image_size_y": 370,
                     "fov": 80.0,
@@ -57,8 +57,8 @@ fov: 80 degree
                     "type": "sensor.camera.rgb",
                     "id": "rgb_view",
                     "spawn_point": {"x": -4.5, "y": 0.0, "z": 2.8, "roll": 0.0, "pitch": 20.0, "yaw": 0.0},
-                    "image_size_x": 800,
-                    "image_size_y": 600,
+                    "image_size_x": 640,
+                    "image_size_y": 480,
                     "fov": 90.0,
                     "attached_objects":
                     [
@@ -71,9 +71,10 @@ fov: 80 degree
                 {
                     "type": "sensor.other.gnss",
                     "id": "gnss",
-                    "spawn_point": {"x": 1.0, "y": 0.0, "z": 2.0},
+                    "spawn_point": {"x": 0.0, "y": 0.0, "z": 0.0},
                     "noise_alt_stddev": 0.0, "noise_lat_stddev": 0.0, "noise_lon_stddev": 0.0,
-                    "noise_alt_bias": 0.0, "noise_lat_bias": 0.0, "noise_lon_bias": 0.0
+                    "noise_alt_bias": 0.0, "noise_lat_bias": 0.0, "noise_lon_bias": 0.0,
+                    "sensor_tick":0.05
                 },
                 {
                     "type": "sensor.other.imu",
@@ -82,7 +83,7 @@ fov: 80 degree
                     "noise_accel_stddev_x": 0.0, "noise_accel_stddev_y": 0.0, "noise_accel_stddev_z": 0.0,
                     "noise_gyro_stddev_x": 0.0, "noise_gyro_stddev_y": 0.0, "noise_gyro_stddev_z": 0.0,
                     "noise_gyro_bias_x": 0.0, "noise_gyro_bias_y": 0.0, "noise_gyro_bias_z": 0.0,
-                    "sensor_tick":0.02
+                    "sensor_tick":0.05
                 },
                 {
                     "type": "sensor.other.collision",

@@ -291,5 +291,3 @@ $\delta{y}=q_1 r^2 + q_2 r^4$
 결론적으로 최종적인 camera calibration matrix $P$는 다음과 과정을 통해 구해진다는 것이다.
 
 ![KakaoTalk_20230922_190111844](https://github.com/soup1997/Study-Alone/assets/86957779/bfb53d01-008a-4fd3-b988-70ba2c3a4413)
-
-# Epipolar geometry(에피폴라 기하학)

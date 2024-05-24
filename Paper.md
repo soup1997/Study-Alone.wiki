@@ -2,13 +2,6 @@
 
 ## Tire Lateral Force Estimation Using Kalman Filter
 
-**Eunjae Lee¹, Hojin Jung², and Seibum Choi²***
-
-1. Hankook Tire R&D Center, Daejeon, Korea
-2. Mechanical Engineering Department, KAIST, Daejeon, Korea
-
-(Received 26 July 2017; Revised 28 November 2017; Accepted 4 December 2017)
-
 ### Abstract
 
 Lateral tire force is a fundamental factor in vehicle stability analysis. Although various methods have been used to measure these forces, real vehicle tests are indispensable due to the limitations of indoor tire force measurement systems. This paper proposes a nonlinear planar full car model combined with a tire model to estimate individual tire lateral forces using a discrete-time extended Kalman-Bucy filter (EKBF).
@@ -45,17 +38,17 @@ A first-order dynamic model representing the lagged behavior of lateral tire for
 
 1. **Lateral Force Model:**
 
-    \[
+    $\[
     F_{y} = C_{\alpha} \alpha
-    \]
+    \]$
 
     where \( F_{y} \) is the lateral force, \( C_{\alpha} \) is the cornering stiffness, and \( \alpha \) is the slip angle.
 
 2. **Dynamic Model:**
 
-    \[
+    $\[
     \frac{dF_{y}}{dt} = -\frac{F_{y}}{\lambda} + C_{\alpha} \frac{v_{y}}{v_{x}}
-    \]
+    \]$
 
     where \( \lambda \) is the relaxation length, \( v_{y} \) is the lateral velocity, and \( v_{x} \) is the longitudinal velocity.
 

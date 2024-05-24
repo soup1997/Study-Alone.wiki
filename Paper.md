@@ -100,7 +100,7 @@ Where $K_D$ is distortion stiffness. This study suggets the improved tire force 
 
 Where $\sigma$ is the relaxation length discussed below
 
-## Estimator Design
+### Estimator Design
 
 ![image](https://github.com/soup1997/Study-Alone/assets/86957779/ac0e0501-514f-4a8d-8424-720db16ea5e5)
 

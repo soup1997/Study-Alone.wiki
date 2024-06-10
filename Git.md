@@ -33,3 +33,6 @@ folder/test.txt
 
 # Git, Pull/Push할 때 id password 묻지 않게 하기
 🔹 [Git, Pull/Push할 때 id password 묻지 않게 하기](https://pinedance.github.io/blog/2019/05/29/Git-Credential)
+
+# Git LFS (Large File System)
+🔹 [Git LFS](https://guide.ncloud-docs.com/docs/sourcecommit-use-lfs)
